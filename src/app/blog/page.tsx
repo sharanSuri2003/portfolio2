@@ -32,14 +32,14 @@ const queued = [
 export default function BlogPage() {
   return (
     <main>
-      <Hero eyebrow='Sharan Suri' lines={["Notes"]} size='lg'>
+      <Hero eyebrow='Sheet 04 / Blog' lines={["Notes"]} size='lg'>
         <p className='text-subheading'>
           On payments, funnels and systems that have to hold. Nothing published
           yet. Three drafts in the queue.
         </p>
       </Hero>
 
-      <SectionBand tone='taupe'>
+      <SectionBand tone='taupe' sheet='01 / QUEUE' meta='Three drafts'>
         <div className='relative'>
           <Sticker
             kind='check'
@@ -47,8 +47,7 @@ export default function BlogPage() {
             rotate={8}
             className='top-0 right-0 hidden md:flex'
           />
-          <p className='eyebrow'>01 · Queue</p>
-          <h2 className='display-type mt-16 text-display'>Queue</h2>
+          <h2 className='display-type text-display'>Queue</h2>
           <p className='mt-16 max-w-[40rem] text-subheading'>
             Three drafts, none of them finished yet.
           </p>
@@ -57,7 +56,10 @@ export default function BlogPage() {
         <ol className='mt-32 grid grid-cols-1 gap-12 lg:grid-cols-3'>
           {queued.map((entry) => (
             <li key={entry.id} className='sticker-card'>
-              <p className='eyebrow'>Draft {entry.id}</p>
+              <div className='flex items-center justify-between gap-8'>
+                <p className='eyebrow'>Draft {entry.id}</p>
+                <p className='eyebrow'>{entry.id}</p>
+              </div>
               <h3 className='mt-12 text-heading-sm font-bold tracking-[-0.01em]'>
                 {entry.title}
               </h3>
@@ -67,7 +69,7 @@ export default function BlogPage() {
         </ol>
       </SectionBand>
 
-      <SectionBand tone='black'>
+      <SectionBand tone='black' sheet='02 / ASK' meta='Requests open'>
         <div className='relative'>
           <Sticker
             kind='rocket'
@@ -75,8 +77,7 @@ export default function BlogPage() {
             rotate={-10}
             className='top-0 right-0 hidden md:flex'
           />
-          <p className='eyebrow'>02 · Requests</p>
-          <h2 className='display-type relative z-10 mt-16 text-display'>Ask</h2>
+          <h2 className='display-type relative z-10 text-display'>Ask</h2>
           <p className='mt-16 max-w-[40rem] text-subheading'>
             Tell me which one to write first, or what the list is missing.
           </p>

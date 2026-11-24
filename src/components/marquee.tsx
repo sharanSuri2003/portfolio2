@@ -9,7 +9,7 @@ export default function Marquee() {
   return (
     <div
       aria-hidden
-      className='flex h-[36px] items-center overflow-hidden border-y border-void-black bg-void-black text-bone-cream'
+      className='intro-marquee marquee-wrap flex h-[36px] items-center overflow-hidden border-y border-void-black bg-void-black text-bone-cream'
     >
       <div className='marquee-track flex w-max'>
         <p className='eyebrow shrink-0 whitespace-nowrap px-0'>{PHRASE.repeat(4)}</p>

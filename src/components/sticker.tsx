@@ -84,16 +84,29 @@ export default function Sticker({
   rotate?: number;
   className?: string;
 }) {
+  // Deterministic variation so the collage breathes out of sync instead of
+  // bobbing as one object. The rotation lives in a custom property because the
+  // float keyframe owns `transform` and must still carry the tilt.
+  const seed = Math.abs(rotate) + kind.length * 3;
+  const delay = (seed % 9) * 0.28;
+  const duration = 5 + (seed % 5) * 0.65;
+
   return (
     <span
       aria-hidden
       className={cn(
-        "absolute z-0 flex size-[64px] items-center justify-center rounded-sticker border md:size-[84px]",
+        "sticker-float absolute z-0 flex size-[64px] items-center justify-center rounded-sticker border md:size-[84px]",
         fillClass[fill],
         "in-[.band-black]:border-bone-cream",
         className
       )}
-      style={{ transform: `rotate(${rotate}deg)` }}
+      style={
+        {
+          "--sticker-rot": `${rotate}deg`,
+          "--float-delay": `${delay.toFixed(2)}s`,
+          "--float-duration": `${duration.toFixed(2)}s`,
+        } as React.CSSProperties
+      }
     >
       <Glyph kind={kind} />
     </span>

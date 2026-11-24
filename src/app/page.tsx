@@ -10,14 +10,16 @@ import { Button } from "@/components/ui/button";
 import { projects, roles, site, stats } from "@/lib/content";
 
 /**
- * Four posters in rotation: the name on cream, the record on taupe, the
- * numbers on black, the lab back on cream — then the taupe footer. Cards stay
- * cream so they read as stickers on whichever sheet they're on.
+ * Sheet 01. Four posters in rotation: the name on cream, the record on taupe,
+ * the numbers on black, the lab back on cream — then the taupe footer. Each
+ * band opens with a folio rail so the scroll reads as a printed album rather
+ * than a stack of unrelated sections. Cards stay cream so they read as
+ * stickers on whichever sheet they're on.
  */
 export default function Home() {
   return (
     <main>
-      <Hero eyebrow='Portfolio' lines={["Sharan", "Suri"]}>
+      <Hero eyebrow='Sheet 01 / Index' lines={["Sharan", "Suri"]}>
         <p className='text-subheading'>
           Fullstack engineer. I build checkout and payment infrastructure, quiz
           engines and ranking systems: the parts that break first when traffic
@@ -33,7 +35,11 @@ export default function Home() {
         </div>
       </Hero>
 
-      <SectionBand tone='taupe'>
+      <SectionBand
+        tone='taupe'
+        sheet='01 / RECORD'
+        meta='WebVeda · IGC · 1M1B'
+      >
         <div className='relative'>
           <Sticker
             kind='check'
@@ -41,10 +47,10 @@ export default function Home() {
             rotate={-8}
             className='top-0 right-0 hidden md:flex'
           />
-          <p className='eyebrow relative z-10'>01 · The record</p>
-          <h2 className='display-type relative z-10 mt-16 text-display'>Record</h2>
-          <div className='mt-24 max-w-[42rem] text-body'>
-            <p>
+          <h2 className='display-type relative z-10 text-display'>Record</h2>
+
+          <div className='mt-24 grid gap-24 text-body lg:grid-cols-2 lg:gap-32'>
+            <p className='lg:border-r lg:border-current lg:pr-32'>
               At{" "}
               <Link href='/work' className='link-underline'>
                 WebVeda
@@ -56,7 +62,7 @@ export default function Home() {
               flow over a single weekend when a 3x surge in initiations against
               flat conversion exposed a broken funnel.
             </p>
-            <p className='mt-16'>
+            <p>
               At IGC I was the founding engineer: zero to 40,000 users in four
               months, a dynamic quiz engine over a 10,000-question bank, and an
               ELO ladder for the whole user base that cut database load ~60% by
@@ -68,9 +74,12 @@ export default function Home() {
         </div>
 
         <ol className='mt-48 grid grid-cols-1 gap-12 lg:grid-cols-3'>
-          {roles.map((role) => (
+          {roles.map((role, index) => (
             <li key={role.id} className='sticker-card'>
-              <p className='eyebrow'>{role.period}</p>
+              <div className='flex items-center justify-between gap-8'>
+                <p className='eyebrow'>{role.period}</p>
+                <p className='eyebrow'>{String(index + 1).padStart(2, "0")}</p>
+              </div>
               <h3 className='mt-12 text-heading-sm font-bold tracking-[-0.01em]'>
                 {role.company}
               </h3>
@@ -81,7 +90,7 @@ export default function Home() {
         </ol>
       </SectionBand>
 
-      <SectionBand tone='black'>
+      <SectionBand tone='black' sheet='02 / READOUT'>
         <div className='relative flex flex-col items-start gap-24 md:flex-row md:items-end md:justify-between'>
           <Sticker
             kind='coin'
@@ -90,8 +99,7 @@ export default function Home() {
             className='top-0 right-[34%] hidden md:flex'
           />
           <div className='relative z-10'>
-            <p className='eyebrow'>02 · Readout</p>
-            <h2 className='display-type mt-16 text-display'>Moved</h2>
+            <h2 className='display-type text-display'>Moved</h2>
             <p className='mt-16 max-w-[36rem] text-subheading'>
               Measured in production, not in slides.
             </p>
@@ -100,12 +108,12 @@ export default function Home() {
             href={site.resume}
             target='_blank'
             rel='noopener noreferrer'
-            className='sticker-card sticker-card-ink flex w-[200px] overflow-hidden p-0'
+            className='sticker-card sticker-card-ink sticker-card-link sticker-card-link-ink flex w-[200px] overflow-hidden p-0'
           >
             <span className='flex w-1/2 items-center justify-center border-r border-void-black bg-bone-cream p-12 text-void-black'>
               <ResumeMark />
             </span>
-            <span className='eyebrow flex w-1/2 items-center justify-center text-center text-bone-cream'>
+            <span className='eyebrow flex w-1/2 items-center justify-center text-center'>
               Resume
             </span>
           </a>
@@ -122,7 +130,7 @@ export default function Home() {
         </p>
       </SectionBand>
 
-      <SectionBand tone='cream'>
+      <SectionBand tone='cream' sheet='03 / LAB' meta='Siggy · Traffix'>
         <div className='relative'>
           <Sticker
             kind='rocket'
@@ -136,8 +144,7 @@ export default function Home() {
             rotate={-8}
             className='top-[96px] right-[16%] hidden lg:flex'
           />
-          <p className='eyebrow'>03 · The lab</p>
-          <h2 className='display-type mt-16 text-display-lg'>Lab</h2>
+          <h2 className='display-type text-display-lg'>Lab</h2>
           <p className='mt-16 max-w-[36rem] text-subheading'>
             Built to answer a question.
           </p>
@@ -148,22 +155,28 @@ export default function Home() {
             <li key={project.id} className='lg:h-full'>
               <Link
                 href='/projects'
-                className='sticker-card sticker-card-elevated flex h-full flex-col overflow-hidden p-0'
+                className='sticker-card sticker-card-link sticker-card-elevated flex h-full flex-col overflow-hidden p-0'
               >
                 <div className='p-24'>
-                  <p className='eyebrow'>
-                    {project.discipline} · {project.year}
-                  </p>
+                  <div className='flex items-start justify-between gap-8'>
+                    <p className='eyebrow'>
+                      {project.discipline} · {project.year}
+                    </p>
+                    <span className='text-body leading-none' aria-hidden>
+                      ↗
+                    </span>
+                  </div>
                   <h3 className='mt-12 text-heading-sm font-bold tracking-[-0.01em]'>
                     {project.title}
                   </h3>
                   <p className='mt-12 text-body'>{project.description}</p>
                 </div>
-                <div className='relative mt-auto min-h-[280px] flex-1 border-t border-void-black'>
+                <div className='relative mt-auto min-h-[280px] flex-1 border-t border-current'>
                   <Image
                     src={project.image}
                     alt={`${project.title}, ${project.discipline}`}
                     fill
+                    loading='eager'
                     sizes='(min-width: 1024px) 640px, 100vw'
                     className='object-cover'
                   />

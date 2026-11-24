@@ -8,6 +8,7 @@ export const site = {
   first: "Sharan",
   last: "Suri",
   role: "Fullstack Engineer",
+  status: "Open to work",
   email: "devel.sharan.2003@gmail.com",
   resume: "/SharanResume5.0.pdf",
   location: "Remote, India",

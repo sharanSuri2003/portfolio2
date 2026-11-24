@@ -27,7 +27,7 @@ const roleStickers: { kind: StickerKind; fill: StickerFill; rotate: number }[] =
 export default function WorkPage() {
   return (
     <main>
-      <Hero eyebrow='Sharan Suri' lines={["Work"]} size='lg'>
+      <Hero eyebrow='Sheet 02 / Work' lines={["Work"]} size='lg'>
         <p className='text-subheading'>
           Three teams, one habit: find the broken funnel, rebuild it, prove the
           number moved.
@@ -35,7 +35,12 @@ export default function WorkPage() {
       </Hero>
 
       {roles.map((role, index) => (
-        <SectionBand key={role.id} tone={tones[index % tones.length]}>
+        <SectionBand
+          key={role.id}
+          tone={tones[index % tones.length]}
+          sheet={`${role.id} / ${role.company.toUpperCase()}`}
+          meta={`${role.period} · ${role.location}`}
+        >
           <div className='relative'>
             <Sticker
               kind={roleStickers[index].kind}
@@ -43,10 +48,7 @@ export default function WorkPage() {
               rotate={roleStickers[index].rotate}
               className='top-0 right-0 hidden md:flex'
             />
-            <p className='eyebrow'>
-              {role.id} · {role.period} · {role.location}
-            </p>
-            <h2 className='display-type relative z-10 mt-16 max-w-[12ch] text-display'>
+            <h2 className='display-type relative z-10 max-w-[12ch] text-display'>
               {role.company}
             </h2>
             <p className='mt-16 max-w-[40rem] text-subheading'>{role.summary}</p>
@@ -72,7 +74,7 @@ export default function WorkPage() {
         </SectionBand>
       ))}
 
-      <SectionBand tone='taupe'>
+      <SectionBand tone='taupe' sheet='04 / READOUT'>
         <div className='relative'>
           <Sticker
             kind='check'
@@ -80,8 +82,7 @@ export default function WorkPage() {
             rotate={-8}
             className='top-0 right-0 hidden md:flex'
           />
-          <p className='eyebrow'>04 · Readout</p>
-          <h2 className='display-type relative z-10 mt-16 text-display'>Moved</h2>
+          <h2 className='display-type relative z-10 text-display'>Moved</h2>
         </div>
         <p className='mt-16 max-w-[36rem] text-subheading'>
           Measured in production, not in slides.
@@ -91,7 +92,7 @@ export default function WorkPage() {
         </div>
       </SectionBand>
 
-      <SectionBand tone='black'>
+      <SectionBand tone='black' sheet='05 / HIRE' meta={site.status}>
         <div className='relative'>
           <Sticker
             kind='wallet'
@@ -99,8 +100,7 @@ export default function WorkPage() {
             rotate={8}
             className='top-0 right-0 hidden md:flex'
           />
-          <p className='eyebrow'>05 · Availability</p>
-          <h2 className='display-type relative z-10 mt-16 text-display'>Hire</h2>
+          <h2 className='display-type relative z-10 text-display'>Hire</h2>
         </div>
         <p className='mt-16 max-w-[40rem] text-subheading'>
           Open to fullstack and platform work: payments, growth surfaces,

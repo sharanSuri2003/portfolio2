@@ -86,6 +86,27 @@
   --card-padding: 24px;
   --element-gap: 12px;
   --chrome-offset: 100px;
+
+  /* Motion tokens. All entrances and exits use --ease-out; loops and the
+     ledger count get their own curves so nothing feels like a stock easing. */
+  --dur-count: 1600ms;
+  --ease-count: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-float: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-intro: 500ms;
+  --dur-route: 400ms;
+  --dur-wipe: 420ms;
+
+  /* Bowlby One's caps are taller than its line box. A two-word display
+     headline needs more leading than a single word before the second line
+     reads as separate. 0.85 is the documented ceiling on desktop; the
+     small-screen floor needs a little more. */
+  --display-stack-leading: 0.95;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --display-stack-leading: 0.85;
+  }
 }
 
 @layer base {
@@ -253,9 +274,12 @@
     border-radius: var(--radius-cards-elevated);
   }
 
+  /* The dark sticker keeps the die-cut paper outline wherever it sits —
+     on cream, on taupe, or on the black sheet. */
   .sticker-card-ink {
     background-color: var(--color-void-black);
     color: var(--color-bone-cream);
+    border-color: var(--color-bone-cream);
   }
 
   /* A black hairline disappears on the black sheet; the outline flips. */
@@ -268,6 +292,21 @@
      with a black border, which already reads. */
   .band-black .pill:not(.pill-outline) {
     border-color: var(--color-bone-cream);
+  }
+
+  /* Responsive feedback, not decorative motion. Interactive cards and the
+     contents rows use the same 150ms flip token as the pills. */
+  .sticker-card-link {
+    transition:
+      background-color var(--dur-ui) var(--ease-out),
+      color var(--dur-ui) var(--ease-out),
+      border-color var(--dur-ui) var(--ease-out);
+  }
+
+  .sheet-row {
+    transition:
+      background-color var(--dur-ui) var(--ease-out),
+      color var(--dur-ui) var(--ease-out);
   }
 }
 
@@ -289,6 +328,30 @@
     background-color: var(--color-void-black);
     color: var(--color-bone-cream);
   }
+
+  /* A linked sticker flips to the ink variant. The dark variant flips back
+     to paper. Still only a colour change — no transform, no travel. */
+  .sticker-card-link:hover {
+    background-color: var(--color-void-black);
+    color: var(--color-bone-cream);
+    border-color: var(--color-bone-cream);
+  }
+
+  .sticker-card-link-ink:hover {
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+    border-color: var(--color-void-black);
+  }
+
+  .sheet-row:hover {
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+  }
+
+  /* The marquee is still the only loop; a fine pointer can hold it still. */
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 /* The only loop on the site. Two identical halves; -50% lands the second
@@ -306,8 +369,175 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Motion system (Reissue 03). The printed collage now assembles, breathes and
+   turns. Every entrance uses --ease-out; loops use --ease-float. Still no
+   gradients, no shadows, no fifth colour — only transform and opacity.
+   --------------------------------------------------------------------------- */
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes curtain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes sticker-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--sticker-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-9px)
+      rotate(calc(var(--sticker-rot, 0deg) + 3deg));
+  }
+}
+
+@keyframes ribbon-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(14px, -6px);
+  }
+}
+
+.intro-rise {
+  animation: intro-rise var(--dur-intro) var(--ease-out)
+    var(--intro-delay, 0s) both;
+}
+
+.intro-fade {
+  animation: intro-fade var(--dur-intro) var(--ease-out)
+    var(--intro-delay, 0s) both;
+}
+
+.intro-marquee {
+  animation: marquee-in 450ms var(--ease-out) both;
+}
+
+.route-enter {
+  animation: route-in var(--dur-route) var(--ease-out) both;
+}
+
+/* A flat Void Black sheet pulls away to the right on every route change.
+   CSS-driven, so it still clears itself when JS never runs. */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  transform-origin: right center;
+  background-color: var(--color-void-black);
+  animation: curtain var(--dur-wipe) var(--ease-out) both;
+}
+
+.page-wipe[data-first='true'] {
+  animation-duration: 700ms;
+}
+
+/* The base transform keeps the sticker's rotation when motion is reduced. */
+.sticker-float {
+  transform: rotate(var(--sticker-rot, 0deg));
+  animation: sticker-float var(--float-duration, 6s) var(--ease-float)
+    var(--float-delay, 0s) infinite both;
+}
+
+/* The tube breathes almost imperceptibly; its centring uses the `translate`
+   property, so this `transform` is independent. */
+.ribbon-drift {
+  animation: ribbon-drift 14s var(--ease-float) infinite;
+}
+
+/* Content assembles as it arrives. Gated on scripting so a JS-less export
+   never leaves a band invisible. */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 550ms var(--ease-out),
+      transform 550ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .sticker-float,
+  .ribbon-drift,
+  .intro-rise,
+  .intro-fade,
+  .intro-marquee,
+  .route-enter,
+  .page-wipe {
     animation: none;
+  }
+
+  .page-wipe,
+  .scroll-progress {
+    display: none;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Colour feedback stays, just instant. */
+  .pill,
+  .pill-outline,
+  .sticker-card-link,
+  .sheet-row {
+    transition-duration: 0ms;
   }
 }

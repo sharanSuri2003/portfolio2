@@ -23,11 +23,13 @@ export default function Nav() {
     <div className='border-b border-void-black bg-bone-cream text-void-black'>
       <nav
         aria-label='Primary'
-        className='page-frame flex h-[64px] items-center gap-12'
+        className='intro-rise page-frame flex h-[64px] items-center gap-12'
+        style={{ "--intro-delay": "60ms" } as React.CSSProperties}
       >
         <Link href='/' className='logo-mark' aria-label={site.name}>
           S
         </Link>
+        <p className='eyebrow hidden sm:block'>Vol. 01</p>
 
         <ul className='hidden flex-1 items-center justify-center gap-4 md:flex'>
           {nav.map((item) => (

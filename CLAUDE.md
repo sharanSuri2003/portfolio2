@@ -51,11 +51,14 @@ Fonts are the substitutes DESIGN.md names: **Bowlby One** for Lateral (display o
 
 ### Motion
 
-The collage does not move, except the marquee and a 150ms color flip on button hover (`--dur-ui`, `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`). Never the built-in curves.
+The collage is fully animated (Reissue 03 in DESIGN.md) — but motion is only `transform` and `opacity`, on the same four colours, with no gradients or shadows. All tokens live in `globals.css`: `--ease-out` for entrances, `--ease-float` for loops, `--ease-count` for the ledger, `--dur-ui/intro/route/wipe/count`. Never use a built-in easing keyword.
 
-- Hover is gated behind `(hover: hover) and (pointer: fine)`.
-- `prefers-reduced-motion` stops the marquee and keeps the color change.
-- Prose does not scroll-reveal. The email dialog fades opacity only.
+- **Load-in / route turn:** `PageWipe` pulls a flat black curtain away on `usePathname()` (700ms first document, 420ms after). `template.tsx` remounts per navigation; `.route-enter` and the hero's `.intro-rise` stagger play underneath. `marquee.tsx` drops in with `.intro-marquee`.
+- **Loops:** `sticker.tsx` floats every sticker on a desynchronised 5–8s loop; `ribbon.tsx` drifts 14px over 14s. The marquee is still the horizontal loop and pauses on hover.
+- **Reveals:** `section-band.tsx` marks content `.reveal`; `RevealObserver` adds `is-visible` from a scroll/resize listener. The hidden state is gated on `@media (scripting: enabled)`, so a JS-less export never hides a band.
+- **Feedback:** 150ms cream↔black flips on pills, linked cards and contents rows, gated behind `(hover: hover) and (pointer: fine)`. `ScrollProgress` tracks scroll 1:1.
+- `prefers-reduced-motion` disables every loop/entrance/curtain/reveal and hides the progress hairline; colour feedback stays but becomes instant. The email dialog fades opacity only.
+- Motion is CSS-driven; `framer-motion`, `@number-flow/react`, `react-intersection-observer` and `skiper37.tsx` are unused leftovers — do not revive them.
 
 ### Components
 
@@ -64,7 +67,7 @@ The collage does not move, except the marquee and a 150ms color flip on button h
 - `sticker.tsx` — rocket, coin, wallet, check. 20px radius, 1px outline, slight rotation.
 - `marquee.tsx` — the only loop.
 - `section-band.tsx` — full-bleed cream / taupe / black ground. Neighbours must differ, and the footer is taupe, so no page ends on a taupe band.
-- `stat-ledger.tsx` — four sticker cards. Numbers are static.
+- `stat-ledger.tsx` — four sticker cards. Figures roll up once on `--ease-count` / `--dur-count`; the final value is server-rendered.
 
 ### Assets
 

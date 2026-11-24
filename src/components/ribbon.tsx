@@ -20,11 +20,18 @@ import { cn } from "@/lib/utils";
 const U = 200;
 const MID = 300;
 
+// The tube is one object on every poster. Its width used to scale with the
+// number of display lines, so the two-line name sat behind a slab of red more
+// than twice as thick as the tube on every other page, drowning the type.
+// Cap the stroke and let only the gentle wave grow with the headline band.
+const MAX_STROKE = 90;
+
 function tube(band: number) {
   const h = band * U;
-  const stroke = h * 0.55;
+  const natural = Math.round(h * 0.55);
+  const stroke = Math.min(natural, MAX_STROKE);
   // Swing, kept inside the band so the stroke edge never leaves the headline.
-  const a = Math.round((h - stroke) * 0.35);
+  const a = Math.round((h - natural) * 0.35);
   const lo = MID + a;
   const hi = MID - a;
 
@@ -37,7 +44,7 @@ function tube(band: number) {
     `S 1900 -2400, 2200 -3200`,
   ].join(" ");
 
-  return { d, stroke: Math.round(stroke) };
+  return { d, stroke };
 }
 
 export default function Ribbon({
@@ -55,7 +62,7 @@ export default function Ribbon({
     <svg
       aria-hidden
       className={cn(
-        "pointer-events-none absolute top-1/2 left-0 h-[3em] w-[7.2em] -translate-y-1/2 overflow-visible",
+        "ribbon-drift pointer-events-none absolute top-1/2 left-0 h-[3em] w-[7.2em] -translate-y-1/2 overflow-visible",
         className
       )}
       viewBox='0 0 1440 600'

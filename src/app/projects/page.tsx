@@ -21,7 +21,7 @@ const tones = ["taupe", "black"] as const;
 export default function ProjectsPage() {
   return (
     <main>
-      <Hero eyebrow='Sharan Suri' lines={["Lab"]} size='lg'>
+      <Hero eyebrow='Sheet 03 / Projects' lines={["Lab"]} size='lg'>
         <p className='text-subheading'>
           Independent builds, made to answer a question, kept because they
           worked.
@@ -29,7 +29,12 @@ export default function ProjectsPage() {
       </Hero>
 
       {projects.map((project, index) => (
-        <SectionBand key={project.id} tone={tones[index % tones.length]}>
+        <SectionBand
+          key={project.id}
+          tone={tones[index % tones.length]}
+          sheet={`${project.id} / ${project.title.toUpperCase()}`}
+          meta={`${project.discipline} · ${project.year}`}
+        >
           <div className='relative'>
             {index === 0 ? (
               <Sticker
@@ -46,10 +51,7 @@ export default function ProjectsPage() {
                 className='top-0 right-0 hidden lg:flex'
               />
             )}
-            <p className='eyebrow'>
-              {project.id} · {project.discipline} · {project.year}
-            </p>
-            <h2 className='display-type relative z-10 mt-16 text-display'>
+            <h2 className='display-type relative z-10 text-display'>
               {project.title}
             </h2>
           </div>
@@ -80,13 +82,14 @@ export default function ProjectsPage() {
               href={project.href}
               target='_blank'
               rel='noopener noreferrer'
-              className='sticker-card sticker-card-elevated block overflow-hidden p-0'
+              className='sticker-card sticker-card-link sticker-card-elevated block overflow-hidden p-0'
             >
               <Image
                 src={project.image}
                 alt={`${project.title}, ${project.discipline}`}
                 width={1440}
                 height={900}
+                loading='eager'
                 className='h-auto w-full'
               />
             </a>
@@ -94,7 +97,7 @@ export default function ProjectsPage() {
         </SectionBand>
       ))}
 
-      <SectionBand tone='cream'>
+      <SectionBand tone='cream' sheet='03 / BACKLOG' meta='GitHub'>
         <div className='relative'>
           <Sticker
             kind='wallet'
@@ -102,8 +105,7 @@ export default function ProjectsPage() {
             rotate={-8}
             className='top-0 right-0 hidden md:flex'
           />
-          <p className='eyebrow'>03 · Backlog</p>
-          <h2 className='display-type relative z-10 mt-16 text-display'>More</h2>
+          <h2 className='display-type relative z-10 text-display'>More</h2>
         </div>
         <p className='mt-16 max-w-[40rem] text-subheading'>
           Everything half-finished lives on GitHub until it earns a page here.

@@ -213,20 +213,47 @@ The screenshot sits inside a 40px-radius sticker card with a 1px black border. P
 - Don't use Ash Taupe as a disabled or “success” gray. It is a paper band and a sticker fill.
 - Don't constrain the page under 1280px. The frame is 1440px.
 - Don't use gradients. The ribbon’s grain is noise on a flat fill.
-- Don't animate the ribbon, the stickers, or the type. Motion is the marquee and a color flip on button hover.
+- Don't use a built-in easing keyword. Every entrance uses `--ease-out`; loops use `--ease-float`; the ledger count uses `--ease-count`.
 
 ## Motion
 
-The page is a printed collage. Motion is the marquee and hover on buttons.
+The collage is no longer a still sheet. It assembles on load, breathes while
+you read, and turns between routes. See **Reissue 03 — Full motion** for the
+system. The palette, type, radii and flat-fill rules are unchanged: motion is
+only ever `transform` and `opacity`.
 
-**Tokens.** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`. `--dur-ui: 150ms` for hover color. No press travel — there is no shadow to collapse into.
+**Tokens.** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for every entrance and
+exit. `--ease-float: cubic-bezier(0.45, 0, 0.55, 1)` for loops.
+`--ease-count: cubic-bezier(0.25, 0.46, 0.45, 0.94)` for the ledger.
+`--dur-ui: 150ms` hover colour. `--dur-intro: 500ms`, `--dur-route: 400ms`,
+`--dur-wipe: 420ms`, `--dur-count: 1600ms`. No press travel — there is no
+shadow to collapse into.
 
 **Rules.**
-- The marquee translates horizontally, linear, and loops. It is the only infinite animation.
-- Button hover flips fill and text (cream ↔ black). It is gated behind `(hover: hover) and (pointer: fine)`.
-- The email dialog fades opacity over 150ms. It does not scale.
-- `prefers-reduced-motion` stops the marquee and keeps the color change.
-- Nothing scroll-reveals. Copy is on the paper when the reader arrives.
+- **Load-in.** A flat Void Black curtain pulls away to the right over 700ms on
+  the first document. Underneath, the marquee drops in, the nav rises, and the
+  hero eyebrow, display word, tagline and contents card stagger up on
+  `--ease-out`.
+- **Route turn.** `template.tsx` remounts on client-side navigation, so a
+  `route-in` rise plays on the new page while a shorter 420ms curtain wipes.
+  `PageWipe` keys the curtain on `usePathname()`; the first document gets the
+  longer pull.
+- **The collage breathes.** Every sticker floats on a desynchronised 5–8s loop
+  (rotation is preserved through `--sticker-rot`), and the ribbon drifts 14px
+  over 14s. The marquee remains the horizontal loop and still pauses on hover.
+- **Scroll reveals.** Each band's content starts 22px low and transparent and
+  settles as it enters view. The hidden state is gated on
+  `@media (scripting: enabled)`, so a JS-less export shows everything.
+- **Responsive feedback.** Buttons, linked sticker cards and contents rows flip
+  cream ↔ black over `--dur-ui`, gated behind `(hover: hover) and (pointer:
+  fine)`. A 2px Bone Cream hairline tracks scroll position 1:1.
+- **Ledger count.** Figures roll from zero on `--ease-count` over 1.6s when the
+  strip first enters view. The curve and duration are read from CSS tokens by a
+  dependency-free cubic-bezier solver. The final value is server-rendered.
+- The email dialog still fades opacity over 150ms and does not scale.
+- `prefers-reduced-motion` disables every loop, entrance, curtain and reveal,
+  hides the progress hairline, and leaves figures static. Colour feedback stays
+  but becomes instant.
 
 ## Structure
 
@@ -244,6 +271,8 @@ Reasoned departures from the Slush source, kept here so they are decisions rathe
 - **Ash Taupe is a surface.** It used to exist only as a 4px button shadow. The scheme has no shadows, so the hex is the secondary band and a sticker fill.
 - **Alarm Red is a surface, and only a decorative one.** It used to be a signal reserved for annotations. It now fills the ribbon and stickers. It still does not fill a button, a link, or a paragraph.
 - **Display sizes ramp.** The 200px / 280px values are the desktop end of a `clamp()`. A 640px word is wider than the viewport. The floor stays large enough to read as display, and long titles use the Aeonik heading steps instead of shrinking the display face into a sentence.
+- **Stacked display words get a little more leading.** Bowlby One's caps are taller than its line box, so two display lines at 0.80 collide into an unreadable black mass — worst at the small-screen floor. A two-line headline uses `--display-stack-leading` (0.95 on phones, 0.85 from `md` up, the documented ceiling). Single words stay at 0.76–0.80.
+- **The ribbon tube has one thickness.** Its stroke is capped so the two-line home hero does not sit behind a slab of red twice as thick as the tube on every other page. Only the wave amplitude grows with the headline band.
 - **Buttons are pills.** One Slush note gives the filled CTA a 40px radius; the do/don’t rules require 1600px on every button. The pill rule wins.
 - **Outlines flip on black bands.** A black hairline on Void Black disappears. Borders, focus rings, and sticker strokes use Bone Cream there.
 - **Photography is allowed inside an evidence card.** A portfolio with no record of the work is worse than a collage that pins two screenshots. They live in the 40px sticker card and nowhere else.
@@ -436,3 +465,97 @@ The resemblance is structural. The color set stays Void Black, Bone Cream, Ash T
   --radius-pills: 1600px;
 }
 ```
+
+## Reissue 01 — The album sheet
+
+A later pass re-composes the site as a printed sticker album while keeping every
+token above. Nothing was added to the palette, the type scale, or the radii, and
+motion stayed capped as originally written. The change is compositional: the
+collage is now a bound sheet of numbered pages rather than a loose stack of
+posters. (Reissue 02 later widens the motion budget; this pass did not.)
+
+- **Folio rails.** Every band opens with a 1px `currentColor` hairline: a left
+  folio (`01 / RECORD`) and right running metadata. On the black band the rule
+  flips to Bone Cream. The old per-section eyebrow moves into this rail instead
+  of sitting above the display word.
+- **Registration marks.** Four 14px corner brackets sit just outside the
+  1440px frame on the hero, every band, the footer, and the contents card.
+  Drawn in `currentColor`, so they need no black-band override.
+- **Route sheets.** Hero eyebrows carry the sheet number (`Sheet 01 / Index`
+  through `Sheet 04 / Blog`); the nav, contents card and footer carry `Vol. 01`.
+- **Contents sticker.** A rotated black ink card with a Bone Cream die-cut
+  outline is pinned to the lower-right of every hero. It is a real table of
+  contents with a red rocket sticker overlapping its corner. Hidden below `lg`,
+  where the frame is too narrow.
+- **Die-cut ink cards.** `.sticker-card-ink` now always carries the Bone Cream
+  outline, on any band, so the dark sticker keeps its paper edge wherever it is
+  stuck.
+- **Editorial prose.** The Record band sets its two paragraphs in two columns
+  with a vertical hairline between them; role, stat, and draft cards carry
+  ledger indices.
+
+## Reissue 02 — Bounded motion
+
+A deliberate widening of the motion budget, at the time still a change *within*
+the printed-collage idea: everything here is either **responsive feedback** or
+**direct manipulation**, and every piece respects `prefers-reduced-motion`.
+Reissue 03 later drops the static conceit entirely; the pieces below survive
+unchanged inside the larger system.
+
+- **Colour flips on interactive surfaces.** `.sticker-card-link` flips a linked
+  sticker to its ink variant (and `.sticker-card-link-ink` back to paper), and
+  `.sheet-row` flips a contents row to paper. Both use `--dur-ui` and the same
+  fine-pointer gate as the pills. No transform, no scale, no travel.
+- **Marquee hover-pause.** The one loop can be held still on hover. Nothing new
+  is animated.
+- **Scroll progress hairline.** `scroll-progress.tsx` draws a 2px Bone Cream
+  line along the top of the chrome that tracks scroll 1:1. It is a position
+  indicator, not a reveal; hidden entirely under reduced motion.
+- **Ledger figure settle.** `stat-ledger.tsx` becomes a client component. An
+  `IntersectionObserver` starts a one-time count from zero on each figure when
+  the strip first enters view, on `--ease-out` over `--dur-count`. The final
+  value is server-rendered, so the page is correct without JS. This is the one
+  place a scroll event drives change; no element is hidden, faded or moved.
+- **Unused animation dependencies remain.** `framer-motion`,
+  `@number-flow/react`, `react-intersection-observer` and the orphaned
+  `skiper37.tsx` are leftovers from an earlier, more animated build. This pass
+  deliberately does not revive them.
+
+## Reissue 03 — Full motion
+
+The static feel is dropped. Motion is now a first-class part of the design,
+but it stays inside the visual language: four colours, no gradients, no
+shadows, and only `transform` and `opacity` ever animate. Everything is
+CSS-driven where possible, so the static export still works without a bundle
+of animation runtime.
+
+- **Load-in.** `PageWipe` renders a flat Void Black sheet with
+  `data-first='true'` on the first document (700ms pull to the right). The
+  marquee drops in, the nav rises, and the hero eyebrow, display word,
+  tagline and contents card stagger up with `--intro-delay`. The curtain is a
+  CSS animation, so it clears itself even with JS off.
+- **Route turn.** `template.tsx` wraps each page in `.route-enter`; templates
+  remount on client-side navigation, so the rise replays. `PageWipe` keys the
+  curtain on `usePathname()` and switches to the 420ms pull. The two together
+  read as a snappy page turn.
+- **Floating collage.** `Sticker` moves its rotation into `--sticker-rot` and
+  floats on a per-instance 5–8s loop, desynchronised by a deterministic seed
+  from `kind` and `rotate`. `.ribbon-drift` gives the tube a 14s, 14px drift;
+  because Tailwind v4 uses the `translate` property for `-translate-y-1/2`,
+  the two transforms do not fight.
+- **Scroll reveals.** `SectionBand` marks its content `.reveal`;
+  `RevealObserver` adds `is-visible` from a scroll/resize listener. The hidden
+  state lives under `@media (scripting: enabled)`, so a JS-less export shows
+  every band, and no timeout pre-reveals a band the reader hasn't reached.
+- **Smoother count.** `--dur-count` goes 700ms → 1600ms and the front-loaded
+  `--ease-out` is replaced by the gentler `--ease-count`. Both are read from
+  CSS by a generic cubic-bezier solver in `stat-ledger.tsx` — the same curve
+  is never hard-coded twice.
+- **Reduced motion.** One block stops every loop, entrance, curtain and
+  reveal, hides the progress hairline, forces `.reveal` visible, and leaves
+  colour feedback instant rather than removing it.
+- **Still unused.** The `framer-motion` / `@number-flow/react` /
+  `react-intersection-observer` dependencies and `skiper37.tsx` are not
+  revived; the whole system is CSS plus three small client components
+  (`PageWipe`, `RevealObserver`, `ScrollProgress`).
+

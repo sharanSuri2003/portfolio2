@@ -3,6 +3,9 @@ import { Bowlby_One, Inter } from "next/font/google";
 import "./globals.css";
 import Marquee from "@/components/marquee";
 import Nav from "@/components/nav";
+import PageWipe from "@/components/page-wipe";
+import RevealObserver from "@/components/reveal-observer";
+import ScrollProgress from "@/components/scroll-progress";
 import SiteFooter from "@/components/site-footer";
 import { site } from "@/lib/content";
 
@@ -92,11 +95,14 @@ export default function RootLayout({
           Skip to content
         </a>
         <div className='fixed inset-x-0 top-0 z-50'>
+          <ScrollProgress />
           <Marquee />
           <Nav />
         </div>
         <div id='main'>{children}</div>
         <SiteFooter />
+        <PageWipe />
+        <RevealObserver />
       </body>
     </html>
   );
