@@ -109,4 +109,4 @@ jobs:
             -o BatchMode=yes \
             -o StrictHostKeyChecking="$STRICT_HOST_KEY" \
             "${VPS_USER}@${VPS_HOST}" \
-            "cd $(printf '%q' "$APP_DIR") && ./deploy/deploy.sh"
+            "cd $(printf '%q' "$APP_DIR") && git fetch origin main && git checkout main && git pull --ff-only origin main && ./deploy/deploy.sh --no-pull"
