@@ -5,16 +5,10 @@ import Sticker from "@/components/sticker";
 import { cn } from "@/lib/utils";
 
 /**
- * The first poster. Bone-cream paper, the red tube behind the name, stickers
- * in the margins. The display word is the subject of the page; the tagline
- * and the actions are whatever the route passes as children.
- *
- * `lg` is for a single short word (Work, Lab, Notes). Two-line names stay on
- * the display step so they still fit the frame.
- *
- * The ribbon and two stickers hang off the headline itself, so they track the
- * word rather than the viewport and never land on the eyebrow or the tagline.
- * The contents card anchors the empty lower-right corner of the sheet.
+ * The opening cartridge sheet. Bone-cream pixel dot-matrix paper, stepped
+ * Alarm Red pixel ribbon behind monumental Jersey 10 lettering, crisp 16x16
+ * pixel-art sprites in the margins, and the RPG-style Contents index pinned
+ * lower-right.
  */
 
 const leading = { display: 0.8, lg: 0.76 } as const;
@@ -38,24 +32,23 @@ export default function Hero({
   return (
     <section
       className={cn(
-        "relative flex min-h-[calc(100svh-var(--chrome-offset))] w-full flex-col justify-center overflow-hidden bg-bone-cream text-void-black",
+        "pixel-canvas-dots relative flex min-h-[calc(100svh-var(--chrome-offset))] w-full flex-col justify-center overflow-hidden bg-bone-cream text-void-black",
         className
       )}
     >
-      {/* Above the ribbon's stacking context, so a sticker that crosses the
-          red tube is still a sticker stuck on top of the poster. */}
+      {/* Above the ribbon's stacking context so pixel sprites stay crisp on top. */}
       <div aria-hidden className='pointer-events-none absolute inset-0 z-20'>
         <Sticker
           kind='coin'
           fill='taupe'
           rotate={8}
-          className='top-[14%] right-[7%] hidden md:flex'
+          className='top-[12%] right-[7%] hidden md:flex'
         />
         <Sticker
           kind='wallet'
           fill='black'
           rotate={-8}
-          className='top-[34%] right-[4%] hidden md:flex'
+          className='top-[31%] right-[4%] hidden md:flex'
         />
       </div>
 
@@ -63,25 +56,26 @@ export default function Hero({
         <div className='relative'>
           <CropMarks className='-inset-8' />
           <p
-            className='intro-rise eyebrow'
-            style={{ "--intro-delay": "140ms" } as React.CSSProperties}
+            className='intro-rise eyebrow flex items-center gap-8'
+            style={{ "--intro-delay": "120ms" } as React.CSSProperties}
           >
+            <span
+              aria-hidden
+              className='inline-block size-[8px] flex-none bg-alarm-red'
+            />
             {eyebrow}
           </p>
 
           <div
             className='intro-rise relative mt-16 w-fit'
-            style={{ "--intro-delay": "200ms" } as React.CSSProperties}
+            style={{ "--intro-delay": "180ms" } as React.CSSProperties}
           >
             <Ribbon band={lines.length * leading[size]} className={sizeClass} />
             <h1
               className={cn(
-                "display-type relative max-w-[12ch] text-void-black",
+                "display-type display-pixel-lift relative max-w-[12ch] text-void-black",
                 sizeClass
               )}
-              // Bowlby's caps overrun the line box. Two stacked words collide
-              // at 0.8; the leading token gives them room without losing the
-              // crush.
               style={
                 multiLine
                   ? { lineHeight: "var(--display-stack-leading)" }
@@ -98,16 +92,14 @@ export default function Hero({
               kind='rocket'
               fill='red'
               rotate={-12}
-              className='-top-24 -right-56 md:-right-48'
+              className='-top-8 left-[calc(100%+16px)] sm:-top-16 sm:left-[calc(100%+20px)]'
             />
             <Sticker
               kind='check'
               fill='cream'
               rotate={10}
               className={cn(
-                "-right-80 -bottom-8 hidden",
-                // A one-line word is too short for two stickers stacked
-                // beside it until the display step has grown.
+                "bottom-4 left-[calc(100%+28px)] hidden",
                 lines.length > 1 ? "md:flex" : "xl:flex"
               )}
             />
@@ -116,7 +108,7 @@ export default function Hero({
           {children ? (
             <div
               className='intro-rise mt-24 max-w-[40rem]'
-              style={{ "--intro-delay": "280ms" } as React.CSSProperties}
+              style={{ "--intro-delay": "240ms" } as React.CSSProperties}
             >
               {children}
             </div>

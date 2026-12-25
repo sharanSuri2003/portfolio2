@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 
 import Hero from "@/components/hero";
 import SectionBand from "@/components/section-band";
-import Sticker, { type StickerFill, type StickerKind } from "@/components/sticker";
+import Sticker, {
+  type StickerFill,
+  type StickerKind,
+} from "@/components/sticker";
 import StatLedger from "@/components/stat-ledger";
 import EmailDialog from "@/components/email-dialog";
 import { Button } from "@/components/ui/button";
@@ -18,11 +21,12 @@ export const metadata: Metadata = {
 // Hire on black, so the taupe footer never meets a taupe band.
 const tones = ["taupe", "black", "cream"] as const;
 
-const roleStickers: { kind: StickerKind; fill: StickerFill; rotate: number }[] = [
-  { kind: "wallet", fill: "black", rotate: -6 },
-  { kind: "coin", fill: "red", rotate: 8 },
-  { kind: "rocket", fill: "red", rotate: -10 },
-];
+const roleStickers: { kind: StickerKind; fill: StickerFill; rotate: number }[] =
+  [
+    { kind: "wallet", fill: "black", rotate: -6 },
+    { kind: "coin", fill: "red", rotate: 8 },
+    { kind: "rocket", fill: "red", rotate: -10 },
+  ];
 
 export default function WorkPage() {
   return (
@@ -51,15 +55,30 @@ export default function WorkPage() {
             <h2 className='display-type relative z-10 max-w-[12ch] text-display'>
               {role.company}
             </h2>
-            <p className='mt-16 max-w-[40rem] text-subheading'>{role.summary}</p>
+            <p className='mt-16 max-w-[40rem] text-subheading'>
+              {role.summary}
+            </p>
           </div>
 
           <div className='sticker-card mt-32'>
-            <p className='eyebrow'>{role.title}</p>
-            <ul className='mt-16 flex flex-col gap-16'>
+            <div className='flex items-center justify-between gap-8'>
+              <p className='eyebrow'>{role.title}</p>
+              <p className='eyebrow border-2 border-void-black px-8 py-4'>
+                {role.id}
+              </p>
+            </div>
+            <div aria-hidden className='pixel-rule my-16 w-full' />
+            <ul className='flex flex-col gap-16'>
               {role.points.map((point) => (
-                <li key={point} className='text-body'>
-                  {point}
+                <li
+                  key={point}
+                  className='flex items-start gap-12 text-body'
+                >
+                  <span
+                    aria-hidden
+                    className='mt-[8px] inline-block size-[6px] flex-none bg-void-black'
+                  />
+                  <span>{point}</span>
                 </li>
               ))}
             </ul>
@@ -106,7 +125,7 @@ export default function WorkPage() {
           Open to fullstack and platform work: payments, growth surfaces,
           migrations.
         </p>
-        <div className='mt-24 flex flex-wrap gap-8'>
+        <div className='mt-24 flex flex-wrap gap-12'>
           <Button asChild>
             <a href={site.resume} target='_blank' rel='noopener noreferrer'>
               Read the resume

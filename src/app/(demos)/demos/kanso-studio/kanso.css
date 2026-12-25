@@ -1,0 +1,45 @@
+/* Scoped styles for the Kanso Studio example client demo.
+   Demonstrates full visual freedom: custom fonts, gradients, dark obsidian
+   palette, soft shadows, and standard Tailwind v4 spacing. */
+
+.kanso-root {
+  --kanso-bg: #0c0f0e;
+  --kanso-surface: #131816;
+  --kanso-border: rgba(232, 226, 213, 0.12);
+  --kanso-ink: #e8e2d5;
+  --kanso-muted: #98a29c;
+  --kanso-accent: #7ea895;
+  --kanso-glow: rgba(126, 168, 149, 0.16);
+
+  min-height: 100dvh;
+  background-color: var(--kanso-bg);
+  color: var(--kanso-ink);
+  font-family: var(--font-kanso-sans), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+.kanso-root[data-mood="dusk"] {
+  --kanso-bg: #0f1016;
+  --kanso-surface: #171923;
+  --kanso-accent: #a699c4;
+  --kanso-glow: rgba(166, 153, 196, 0.18);
+}
+
+.kanso-root[data-mood="candlelight"] {
+  --kanso-bg: #14100d;
+  --kanso-surface: #1e1712;
+  --kanso-accent: #d4a373;
+  --kanso-glow: rgba(212, 163, 115, 0.18);
+}
+
+.kanso-serif {
+  font-family: var(--font-kanso-serif), Georgia, serif;
+}
+
+.kanso-ambient {
+  background: radial-gradient(
+    circle at 75% 15%,
+    var(--kanso-glow),
+    transparent 52%
+  );
+}

@@ -10,11 +10,10 @@ import { Button } from "@/components/ui/button";
 import { projects, roles, site, stats } from "@/lib/content";
 
 /**
- * Sheet 01. Four posters in rotation: the name on cream, the record on taupe,
- * the numbers on black, the lab back on cream — then the taupe footer. Each
- * band opens with a folio rail so the scroll reads as a printed album rather
- * than a stack of unrelated sections. Cards stay cream so they read as
- * stickers on whichever sheet they're on.
+ * Sheet 01. Four cartridge sheets in rotation: the name on Bone Cream, the
+ * record on Ash Taupe, the numbers on Void Black, the lab back on Bone Cream —
+ * then the Ash Taupe footer. Each band opens with a 1-bit Bayer dither seam
+ * and a pixel folio rail.
  */
 export default function Home() {
   return (
@@ -25,7 +24,7 @@ export default function Home() {
           engines and ranking systems: the parts that break first when traffic
           arrives, and the parts nobody notices when they hold.
         </p>
-        <div className='mt-24 flex flex-wrap gap-8'>
+        <div className='mt-24 flex flex-wrap gap-12'>
           <Button asChild>
             <a href={site.resume} target='_blank' rel='noopener noreferrer'>
               Read the resume
@@ -50,7 +49,7 @@ export default function Home() {
           <h2 className='display-type relative z-10 text-display'>Record</h2>
 
           <div className='mt-24 grid gap-24 text-body lg:grid-cols-2 lg:gap-32'>
-            <p className='lg:border-r lg:border-current lg:pr-32'>
+            <p className='lg:border-r-2 lg:border-current lg:pr-32'>
               At{" "}
               <Link href='/work' className='link-underline'>
                 WebVeda
@@ -73,14 +72,17 @@ export default function Home() {
           </div>
         </div>
 
-        <ol className='mt-48 grid grid-cols-1 gap-12 lg:grid-cols-3'>
+        <ol className='mt-48 grid grid-cols-1 gap-16 lg:grid-cols-3'>
           {roles.map((role, index) => (
-            <li key={role.id} className='sticker-card'>
+            <li key={role.id} className='sticker-card flex flex-col'>
               <div className='flex items-center justify-between gap-8'>
                 <p className='eyebrow'>{role.period}</p>
-                <p className='eyebrow'>{String(index + 1).padStart(2, "0")}</p>
+                <p className='eyebrow border-2 border-void-black px-8 py-4'>
+                  {String(index + 1).padStart(2, "0")}
+                </p>
               </div>
-              <h3 className='mt-12 text-heading-sm font-bold tracking-[-0.01em]'>
+              <div aria-hidden className='pixel-rule my-12 w-full' />
+              <h3 className='card-display text-[38px]'>
                 {role.company}
               </h3>
               <p className='eyebrow mt-8'>{role.title}</p>
@@ -108,9 +110,9 @@ export default function Home() {
             href={site.resume}
             target='_blank'
             rel='noopener noreferrer'
-            className='sticker-card sticker-card-ink sticker-card-link sticker-card-link-ink flex w-[200px] overflow-hidden p-0'
+            className='sticker-card sticker-card-ink sticker-card-link sticker-card-link-ink flex w-[220px] overflow-hidden p-0'
           >
-            <span className='flex w-1/2 items-center justify-center border-r border-void-black bg-bone-cream p-12 text-void-black'>
+            <span className='flex w-1/2 items-center justify-center border-r-2 border-void-black bg-bone-cream p-12 text-void-black'>
               <ResumeMark />
             </span>
             <span className='eyebrow flex w-1/2 items-center justify-center text-center'>
@@ -123,9 +125,9 @@ export default function Home() {
           <StatLedger stats={stats} />
         </div>
 
-        <p className='mt-24'>
-          <Link href='/work' className='link-underline text-body'>
-            The long version
+        <p className='mt-28'>
+          <Link href='/work' className='eyebrow link-underline'>
+            The long version →
           </Link>
         </p>
       </SectionBand>
@@ -150,28 +152,35 @@ export default function Home() {
           </p>
         </div>
 
-        <ol className='mt-48 grid grid-cols-1 gap-16 lg:grid-cols-2'>
+        <ol className='mt-48 grid grid-cols-1 gap-20 lg:grid-cols-2'>
           {projects.map((project) => (
             <li key={project.id} className='lg:h-full'>
               <Link
                 href='/projects'
                 className='sticker-card sticker-card-link sticker-card-elevated flex h-full flex-col overflow-hidden p-0'
               >
+                <div className='flex items-center gap-12 border-b-2 border-current px-16 py-8'>
+                  <span className='eyebrow shrink-0'>
+                    {project.id} / {project.title}
+                  </span>
+                  <span
+                    aria-hidden
+                    className='pixel-titlebar-stripes flex-1'
+                  />
+                  <span className='eyebrow shrink-0 leading-none' aria-hidden>
+                    ↗
+                  </span>
+                </div>
                 <div className='p-24'>
-                  <div className='flex items-start justify-between gap-8'>
-                    <p className='eyebrow'>
-                      {project.discipline} · {project.year}
-                    </p>
-                    <span className='text-body leading-none' aria-hidden>
-                      ↗
-                    </span>
-                  </div>
-                  <h3 className='mt-12 text-heading-sm font-bold tracking-[-0.01em]'>
+                  <p className='eyebrow'>
+                    {project.discipline} · {project.year}
+                  </p>
+                  <h3 className='card-display mt-12 text-[38px]'>
                     {project.title}
                   </h3>
                   <p className='mt-12 text-body'>{project.description}</p>
                 </div>
-                <div className='relative mt-auto min-h-[280px] flex-1 border-t border-current'>
+                <div className='relative mt-auto min-h-[280px] flex-1 border-t-2 border-current'>
                   <Image
                     src={project.image}
                     alt={`${project.title}, ${project.discipline}`}
@@ -186,9 +195,9 @@ export default function Home() {
           ))}
         </ol>
 
-        <p className='mt-24'>
-          <Link href='/projects' className='link-underline text-body'>
-            All projects
+        <p className='mt-28'>
+          <Link href='/projects' className='eyebrow link-underline'>
+            All projects →
           </Link>
         </p>
       </SectionBand>
@@ -196,20 +205,30 @@ export default function Home() {
   );
 }
 
+/** 16x16 hand-pixelated folded document icon for the Resume card. */
 function ResumeMark() {
   return (
-    <svg viewBox='0 0 48 48' className='size-[32px]' aria-hidden>
-      <rect
-        x='12'
-        y='6'
-        width='24'
-        height='36'
-        rx='4'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-      />
-      <path d='M18 16h12M18 24h12M18 32h8' stroke='currentColor' strokeWidth='2' />
+    <svg
+      viewBox='0 0 16 16'
+      className='pixel-crisp size-[36px]'
+      shapeRendering='crispEdges'
+      fill='currentColor'
+      aria-hidden
+    >
+      {/* Outer document frame with dog-eared top-right pixel fold */}
+      <rect x='2' y='1' width='8' height='1' />
+      <rect x='10' y='2' width='1' height='1' />
+      <rect x='11' y='3' width='1' height='1' />
+      <rect x='12' y='4' width='1' height='1' />
+      <rect x='10' y='2' width='1' height='3' />
+      <rect x='10' y='4' width='3' height='1' />
+      <rect x='2' y='2' width='1' height='13' />
+      <rect x='13' y='5' width='1' height='10' />
+      <rect x='2' y='14' width='12' height='1' />
+      {/* Pixel text lines */}
+      <rect x='5' y='6' width='6' height='1' />
+      <rect x='5' y='9' width='6' height='1' />
+      <rect x='5' y='11' width='4' height='1' />
     </svg>
   );
 }

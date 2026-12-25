@@ -53,14 +53,17 @@ export default function BlogPage() {
           </p>
         </div>
 
-        <ol className='mt-32 grid grid-cols-1 gap-12 lg:grid-cols-3'>
+        <ol className='mt-32 grid grid-cols-1 gap-16 lg:grid-cols-3'>
           {queued.map((entry) => (
-            <li key={entry.id} className='sticker-card'>
+            <li key={entry.id} className='sticker-card flex flex-col'>
               <div className='flex items-center justify-between gap-8'>
                 <p className='eyebrow'>Draft {entry.id}</p>
-                <p className='eyebrow'>{entry.id}</p>
+                <p className='eyebrow border-2 border-void-black px-8 py-4'>
+                  {entry.id}
+                </p>
               </div>
-              <h3 className='mt-12 text-heading-sm font-bold tracking-[-0.01em]'>
+              <div aria-hidden className='pixel-rule my-12 w-full' />
+              <h3 className='pixel-label text-[16px] leading-[1.35] uppercase'>
                 {entry.title}
               </h3>
               <p className='mt-12 text-body'>{entry.note}</p>

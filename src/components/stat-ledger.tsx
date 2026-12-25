@@ -4,19 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import type { Stat } from "@/lib/content";
 
 /**
- * Four numbers as sticker cards, not a ticker. The figure uses the heading
- * step — the display face is reserved for the section word beside them.
- * Each card carries its ledger index.
- *
- * When the strip first comes into view, each figure rolls from zero to its
- * value on --ease-count over --dur-count. Both are read from CSS so the count
- * stays in step with the rest of the motion system. The final value is what
- * SSR renders, so the page is still correct without JS; reduced-motion
- * readers keep the static figure.
+ * Four numbers as retro scoreboard cartridge cards. Figures use the Jersey 10
+ * pixel display face at scoreboard scale and roll from zero when the strip
+ * first enters view. SSR renders the final value so JS-less and reduced-motion
+ * readers always see exact numbers.
  */
 
-/** Cubic-bezier solver: bisect on x, then evaluate y. Generic so the easing
- *  curve can come from a CSS token rather than being hard-coded twice. */
 function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
   return (t: number) => {
     let lo = 0;
@@ -36,7 +29,7 @@ function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
 function countTiming() {
   const styles = getComputedStyle(document.documentElement);
   const duration =
-    Number.parseFloat(styles.getPropertyValue("--dur-count")) || 1600;
+    Number.parseFloat(styles.getPropertyValue("--dur-count")) || 1400;
   const match = styles
     .getPropertyValue("--ease-count")
     .match(/cubic-bezier\(([^)]+)\)/);
@@ -68,10 +61,6 @@ function AnimatedFigure({ stat, start }: { stat: Stat; start: boolean }) {
     let frame = 0;
     let sawFrame = false;
 
-    // The figure is never seeded with 0 up front: SSR's final value stays on
-    // screen until the first frame actually arrives. If frames are throttled
-    // (a background tab), the safety timeout lands on the final value instead
-    // of leaving the ledger stranded mid-roll.
     const tick = (now: number) => {
       sawFrame = true;
       const t = Math.min(1, (now - began) / duration);
@@ -128,17 +117,20 @@ export default function StatLedger({ stats }: { stats: Stat[] }) {
   return (
     <ul
       ref={ledger}
-      className='grid grid-cols-1 gap-12 sm:grid-cols-2 xl:grid-cols-4'
+      className='grid grid-cols-1 gap-16 sm:grid-cols-2 xl:grid-cols-4'
     >
       {stats.map((stat, index) => (
-        <li key={stat.label} className='sticker-card'>
+        <li key={stat.label} className='sticker-card flex flex-col'>
           <div className='flex items-start justify-between gap-8'>
-            <p className='text-heading font-bold tracking-[-0.01em] tabular-nums'>
+            <p className='pixel-figure text-[clamp(52px,4.5vw,72px)]'>
               <AnimatedFigure stat={stat} start={start} />
             </p>
-            <p className='eyebrow pt-8'>{String(index + 1).padStart(2, "0")}</p>
+            <p className='eyebrow border-2 border-void-black px-8 py-4'>
+              {String(index + 1).padStart(2, "0")}
+            </p>
           </div>
-          <p className='eyebrow mt-12'>{stat.label}</p>
+          <div aria-hidden className='pixel-rule my-12 w-full' />
+          <p className='eyebrow'>{stat.label}</p>
           <p className='mt-8 text-caption'>{stat.note}</p>
         </li>
       ))}

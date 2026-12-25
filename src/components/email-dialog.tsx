@@ -7,12 +7,9 @@ import { site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
- * "Get in touch" opens this instead of firing a mailto at the OS. The address
- * has to be visible, with a way to copy it and a way to hand it to a mail app.
- *
- * The panel is a sticker card: 40px radius, 1px black border, cream paper,
- * no shadow. It fades in. Focus stays inside until it closes, then returns
- * to the trigger.
+ * Classic 1-bit pixel system dialog: double-bordered Bone Cream window over a
+ * 50% checkerboard dithered Void Black scrim. Focus stays trapped inside until
+ * closed, then returns to the trigger.
  */
 export default function EmailDialog({
   children,
@@ -26,6 +23,7 @@ export default function EmailDialog({
   const [copied, setCopied] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const primaryAction = useRef<HTMLButtonElement>(null);
   const copyTimer = useRef<number | undefined>(undefined);
 
   const close = useCallback(() => {
@@ -64,7 +62,10 @@ export default function EmailDialog({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    panel.current?.querySelector<HTMLElement>("button, a")?.focus();
+    (
+      primaryAction.current ??
+      panel.current?.querySelector<HTMLElement>("button, a")
+    )?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -105,7 +106,7 @@ export default function EmailDialog({
               aria-hidden={!open}
               className={cn(
                 "fixed inset-0 z-[80] flex items-center justify-center px-16",
-                "transition-opacity duration-150 ease-[var(--ease-out)]",
+                "transition-opacity duration-100 ease-[steps(2,end)]",
                 open ? "opacity-100" : "pointer-events-none opacity-0"
               )}
             >
@@ -114,7 +115,7 @@ export default function EmailDialog({
                 tabIndex={-1}
                 aria-label='Close'
                 onClick={close}
-                className='absolute inset-0 bg-void-black'
+                className='pixel-scrim absolute inset-0'
               />
 
               <div
@@ -122,28 +123,59 @@ export default function EmailDialog({
                 role='dialog'
                 aria-modal='true'
                 aria-label='Email address'
-                className='relative flex w-full max-w-[440px] flex-col items-start rounded-cards-elevated border border-void-black bg-bone-cream p-24 text-void-black'
+                className='pixel-dialog-frame relative flex w-full max-w-[460px] flex-col items-start p-24'
               >
-                <p className='eyebrow'>Direct line</p>
-                <p className='mt-16 text-heading-sm font-bold tracking-[-0.01em]'>
+                <div className='flex w-full items-center gap-12 border-b-2 border-void-black pb-12'>
+                  <p className='eyebrow flex shrink-0 items-center gap-8'>
+                    <span
+                      aria-hidden
+                      className='inline-block size-[8px] flex-none bg-alarm-red'
+                    />
+                    Direct line
+                  </p>
+                  <div
+                    aria-hidden
+                    className='pixel-titlebar-stripes flex-1'
+                  />
+                  <button
+                    type='button'
+                    onClick={close}
+                    aria-label='Close dialog'
+                    className='eyebrow flex size-[26px] items-center justify-center border-2 border-void-black bg-bone-cream leading-none hover:bg-void-black hover:text-bone-cream'
+                  >
+                    ×
+                  </button>
+                </div>
+
+                <p className='mt-20 text-[18px] font-bold tracking-[-0.01em] break-all sm:text-[20px]'>
                   {site.email.split("@")[0]}
                   <wbr />@{site.email.split("@")[1]}
                 </p>
-                <div className='mt-24 flex flex-wrap gap-8'>
-                  <button type='button' onClick={copy} className='pill'>
-                    {copied ? "Copied" : "Copy address"}
+
+                <div className='mt-24 flex flex-wrap gap-12'>
+                  <button
+                    ref={primaryAction}
+                    type='button'
+                    onClick={copy}
+                    className='pill'
+                  >
+                    {copied ? "Copied!" : "Copy address"}
                   </button>
                   <a href={`mailto:${site.email}`} className='pill pill-outline'>
                     Open mail app
                   </a>
                 </div>
-                <button
-                  type='button'
-                  onClick={close}
-                  className='eyebrow mt-24 underline underline-offset-4'
-                >
-                  Close
-                </button>
+
+                <div className='mt-24 flex w-full items-center justify-between border-t-2 border-void-black pt-12'>
+                  <span className='eyebrow'>ESC to close</span>
+                  <button
+                    type='button'
+                    onClick={close}
+                    className='eyebrow link-underline'
+                  >
+                    Close
+                  </button>
+                </div>
               </div>
             </div>,
             document.body

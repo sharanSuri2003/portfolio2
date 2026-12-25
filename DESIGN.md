@@ -559,3 +559,37 @@ of animation runtime.
   revived; the whole system is CSS plus three small client components
   (`PageWipe`, `RevealObserver`, `ScrollProgress`).
 
+## Reissue 04 — Pixel Cartridge Sheet
+
+Preserves the exact 1440px full-bleed album structure and four-color palette
+(`#000000`, `#ebe4d8`, `#c3bdb3`, `#ff4034`), re-authored as a crisp 1-bit /
+16-bit printed pixel cartridge sheet inspired by Playdate, Game Boy Pocket,
+Famicom manuals, and classic Macintosh System 6 dithering.
+
+- **Strict pixel geometry (`border-radius: 0px`).** Soft 20–40px curves and
+  1600px pills are replaced by orthogonal 2px borders and zero-blur integer
+  pixel drop shadows (`3px`, `5px`, `7px`). Sprites and the Contents card sit
+  strictly at `0deg` so pixel edges never stair-blur on diagonal rotations.
+- **Three-voice pixel typography.** `Jersey 10` carries monumental display
+  headlines and scoreboard stat figures; `Silkscreen` carries 8-bit uppercase
+  UI (nav, buttons, marquee, eyebrows, tags, card titles); `IBM Plex Mono`
+  carries effortlessly readable prose and role bullets.
+- **1-bit Bayer dithered band transitions.** Every `SectionBand` and
+  `SiteFooter` opens with a 3-row 4px-pixel ordered Bayer dither seam
+  (`.dither-seam-*`) that transitions Cream → Taupe → Black with zero
+  gradients and no fifth color.
+- **Hand-crafted 16×16 pixel sprites & stepped ribbon.** `sticker.tsx` renders
+  integer-grid `<rect>` SVGs (`shapeRendering="crispEdges"`) for `rocket`,
+  `coin`, `wallet`, and `check`; `ribbon.tsx` builds the Alarm Red hero banner
+  from stepped pixel columns with a 1-bit Void Black dithered underside fringe.
+- **Classic 1-bit window chrome.** Project evidence cards feature a 1-bit
+  pinstriped titlebar (`.pixel-titlebar-stripes`); `email-dialog.tsx` uses a
+  double-bordered frame (`.pixel-dialog-frame`) over a 50% checkerboard
+  dithered scrim (`.pixel-scrim`); `sheet-index.tsx` behaves like an RPG menu
+  with a blinking pixel LED and hover cursor.
+- **Stepped frame motion.** Sprite idle bobbing (`steps(4, end)`), 10-step
+  curtain wipes, segmented 4px pixel scroll progress, and tactile 2px button
+  press-in travel replace smooth easing while keeping `prefers-reduced-motion`
+  strictly honored.
+
+

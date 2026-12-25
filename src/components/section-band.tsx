@@ -3,16 +3,9 @@ import { site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
- * A full-bleed ground, framed as one page of the sticker album. Bands stack
- * flush — the color change is the divider, so neighbours must differ:
- * cream → taupe → black, then repeat. The footer is taupe, so a page never
- * ends on a taupe band.
- *
- * `sheet` puts a hairline header rail across the top of the frame: a folio
- * on the left, sheet metadata on the right. Crop marks sit just outside the
- * frame so each band reads as a printed, trimmed sheet. `black` flips type,
- * hairlines and marks to cream; cards dropped inside stay cream unless they
- * opt into the ink variant.
+ * A full-bleed ground, framed as one cartridge sheet. Bands stack flush and
+ * open with a 3-row 4px-pixel ordered Bayer dither seam transitioning cleanly
+ * from the band above. Neighbours always differ: cream → taupe → black.
  */
 export default function SectionBand({
   tone = "cream",
@@ -31,6 +24,13 @@ export default function SectionBand({
   className?: string;
   id?: string;
 }) {
+  const seamClass =
+    tone === "cream"
+      ? "dither-seam-cream"
+      : tone === "taupe"
+        ? "dither-seam-taupe"
+        : "dither-seam-black";
+
   return (
     <section
       id={id}
@@ -42,13 +42,23 @@ export default function SectionBand({
         className
       )}
     >
+      <div aria-hidden className={cn("dither-seam", seamClass)} />
       <div className='page-frame relative z-10 py-48 md:py-80'>
         <div className='reveal relative'>
           <CropMarks className='-inset-8' />
           {sheet ? (
-            <div className='mb-48 flex flex-wrap items-center justify-between gap-8 border-b border-current pb-12 md:mb-60'>
-              <p className='eyebrow'>{sheet}</p>
-              <p className='eyebrow'>{meta ?? `${site.name} · Vol. 01`}</p>
+            <div className='mb-48 md:mb-60'>
+              <div className='flex flex-wrap items-center justify-between gap-8 pb-12'>
+                <p className='eyebrow flex items-center gap-8'>
+                  <span
+                    aria-hidden
+                    className='inline-block size-[8px] flex-none bg-alarm-red'
+                  />
+                  {sheet}
+                </p>
+                <p className='eyebrow'>{meta ?? `${site.name} · Vol. 01`}</p>
+              </div>
+              <div aria-hidden className='pixel-rule w-full' />
             </div>
           ) : null}
           {children}

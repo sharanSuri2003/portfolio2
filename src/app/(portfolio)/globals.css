@@ -1,0 +1,767 @@
+@import "tailwindcss";
+
+/* Touch targets relax back to crisp desktop sizing once there is a fine pointer. */
+@custom-variant pointer-fine (@media (pointer: fine));
+
+/* ---------------------------------------------------------------------------
+   Pixel Cartridge Sheet — 1-bit pixel editorial design system.
+   Four flat colors, zero gradients, zero blur shadows. Crisp 2px pixel borders,
+   hard integer offset shadows, 1-bit Bayer dithered seams, and stepped motion.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* ---- colors: the four-color cartridge palette ---- */
+  --color-void-black: #000000;
+  --color-bone-cream: #ebe4d8;
+  --color-ash-taupe: #c3bdb3;
+  --color-alarm-red: #ff4034;
+
+  /* ---- font families: stacks live in :root so hand-written classes can
+        reach them without Tailwind tree-shaking. ---- */
+  --font-lateral: var(--stack-display);
+  --font-pixel: var(--stack-pixel);
+  --font-aeonik-pro: var(--stack-body);
+
+  /* ---- type scale ----
+     Jersey 10 is tall and condensed on a 10px bitmap grid, letting display
+     words sit monumentally without breaking the 1440px frame. IBM Plex Mono
+     carries prose cleanly with generous leading. */
+  --text-caption: 12px;
+  --text-caption--line-height: 1.55;
+  --text-body: 14.5px;
+  --text-body--line-height: 1.62;
+  --text-subheading: clamp(18px, 2vw, 22px);
+  --text-subheading--line-height: 1.4;
+  --text-heading-sm: clamp(22px, 2.4vw, 28px);
+  --text-heading-sm--line-height: 1.18;
+  --text-heading: clamp(40px, 5vw, 64px);
+  --text-heading--line-height: 0.96;
+  --text-display: clamp(72px, 14.5vw, 224px);
+  --text-display--line-height: 0.8;
+  --text-display-lg: clamp(88px, 18vw, 288px);
+  --text-display-lg--line-height: 0.76;
+
+  /* ---- spacing: the token number is the pixel value ---- */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --spacing-60: 60px;
+  --spacing-80: 80px;
+  --spacing-128: 128px;
+  --spacing-180: 180px;
+  --spacing-224: 224px;
+
+  /* ---- radius: strict pixel grid — zero soft curves ---- */
+  --radius-sticker: 0px;
+  --radius-cards: 0px;
+  --radius-body: 0px;
+  --radius-cards-elevated: 0px;
+  --radius-pills: 0px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-ui: 90ms;
+}
+
+/* Font stacks stay outside @theme so Tailwind v4 never prunes custom vars
+   referenced only from hand-written CSS classes. */
+:root {
+  --stack-display: var(--font-jersey), "Jersey 10", ui-monospace, monospace;
+  --stack-pixel: var(--font-silkscreen), "Silkscreen", ui-monospace, monospace;
+  --stack-body: var(--font-plex-mono), "IBM Plex Mono", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  --page-max-width: 1440px;
+  --section-gap: 48px;
+  --card-padding: 24px;
+  --element-gap: 12px;
+  --chrome-offset: 102px;
+
+  /* Pixel motion tokens: crisp stepped animation for retro sprite feel,
+     paired with tight UI feedback and a gentle ledger roll. */
+  --dur-count: 1400ms;
+  --ease-count: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-float: steps(4, end);
+  --dur-intro: 360ms;
+  --dur-route: 300ms;
+  --dur-wipe: 380ms;
+
+  --display-stack-leading: 0.84;
+
+  /* Hard integer pixel shadow tokens (zero blur). */
+  --pixel-shadow-sm: 3px 3px 0 var(--color-void-black);
+  --pixel-shadow: 5px 5px 0 var(--color-void-black);
+  --pixel-shadow-lg: 7px 7px 0 var(--color-void-black);
+  --pixel-shadow-cream: 5px 5px 0 var(--color-bone-cream);
+  --pixel-shadow-taupe: 5px 5px 0 var(--color-ash-taupe);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --display-stack-leading: 0.8;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bone-cream);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+    font-family: var(--stack-body);
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.62;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    padding-top: var(--chrome-offset);
+  }
+
+  ::selection {
+    background-color: var(--color-void-black);
+    color: var(--color-bone-cream);
+  }
+
+  :focus-visible {
+    outline: 2px dashed var(--color-void-black);
+    outline-offset: 4px;
+  }
+
+  .band-black :focus-visible {
+    outline-color: var(--color-bone-cream);
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bone-cream);
+    border-left: 2px solid var(--color-void-black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-void-black);
+    border: 2px solid var(--color-bone-cream);
+  }
+}
+
+@layer components {
+  /* Monumental bitmap display type. Never faux-bolded. */
+  .display-type {
+    font-family: var(--stack-display);
+    font-weight: 400;
+    font-synthesis: none;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-feature-settings: normal;
+  }
+
+  /* Crisp 4px stepped shadow behind hero display lettering to lift it off
+     the Alarm Red pixel ribbon without blurring or adding a fifth color. */
+  .display-pixel-lift {
+    text-shadow:
+      4px 4px 0 var(--color-bone-cream),
+      -2px -2px 0 var(--color-bone-cream),
+      2px -2px 0 var(--color-bone-cream),
+      -2px 2px 0 var(--color-bone-cream);
+  }
+
+  /* Pixel display numerals for the stat ledger and big figures. */
+  .pixel-figure {
+    font-family: var(--stack-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: 0.02em;
+    line-height: 0.88;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Crisp 8-bit uppercase UI face: folio rails, marquee, badges, metadata. */
+  .eyebrow {
+    font-family: var(--stack-pixel);
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1.45;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Crisp single-pixel UI face for labels, buttons, and multi-line card titles. */
+  .pixel-label {
+    font-family: var(--stack-pixel);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  /* Chunky bitmap display face sized for card titles and Contents header. */
+  .card-display {
+    font-family: var(--stack-display);
+    font-weight: 400;
+    font-synthesis: none;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 0.94;
+  }
+
+  .page-frame {
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .page-frame {
+      padding-inline: 24px;
+    }
+  }
+
+  /* Pixel-dashed divider rule for folio rails and section sub-headers. */
+  .pixel-rule {
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      currentColor 0 4px,
+      transparent 4px 8px
+    );
+  }
+
+  /* Classic 1-bit pixel underline (2px thick, crisp offset). */
+  .link-underline {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .link-strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  /* Tactile pixel action button — crisp 2px border, hard integer shadow,
+     physical 2px press-in collapse on active. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border-radius: 0;
+    border: 2px solid var(--color-void-black);
+    background-color: var(--color-void-black);
+    color: var(--color-bone-cream);
+    font-family: var(--stack-pixel);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    box-shadow: var(--pixel-shadow-sm);
+    transition:
+      background-color var(--dur-ui) steps(2, end),
+      color var(--dur-ui) steps(2, end),
+      transform var(--dur-ui) steps(2, end),
+      box-shadow var(--dur-ui) steps(2, end);
+  }
+
+  .pill:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--color-void-black);
+  }
+
+  .pill-outline {
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+  }
+
+  /* Pixel-art technology / stack badge. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0;
+    border: 2px solid var(--color-void-black);
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+    font-family: var(--stack-pixel);
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 7px 10px;
+    box-shadow: 2px 2px 0 var(--color-void-black);
+  }
+
+  /* Square pixel brand seal ("S") and mobile menu trigger. */
+  .logo-mark {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    border: 2px solid var(--color-void-black);
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+    font-family: var(--stack-pixel);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+    box-shadow: var(--pixel-shadow-sm);
+    transition:
+      background-color var(--dur-ui) steps(2, end),
+      color var(--dur-ui) steps(2, end),
+      transform var(--dur-ui) steps(2, end),
+      box-shadow var(--dur-ui) steps(2, end);
+  }
+
+  .logo-mark:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--color-void-black);
+  }
+
+  /* Cartridge pixel card: 2px crisp border, hard 5px integer drop shadow,
+     zero blur, zero border-radius. */
+  .sticker-card {
+    border: 2px solid var(--color-void-black);
+    border-radius: 0;
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+    padding: var(--card-padding);
+    box-shadow: var(--pixel-shadow);
+  }
+
+  /* Elevated evidence/dialog card gets a deeper 7px cartridge shadow. */
+  .sticker-card-elevated {
+    box-shadow: var(--pixel-shadow-lg);
+  }
+
+  /* Dark ink cartridge card keeps a Bone Cream border and hard taupe/cream shadow. */
+  .sticker-card-ink {
+    background-color: var(--color-void-black);
+    color: var(--color-bone-cream);
+    border-color: var(--color-bone-cream);
+    box-shadow:
+      0 0 0 2px var(--color-void-black),
+      6px 6px 0 var(--color-ash-taupe);
+  }
+
+  /* On black bands, light cards cast a crisp Ash Taupe pixel shadow so the
+     cartridge depth stays legible without adding a fifth color. */
+  .band-black .sticker-card {
+    border-color: var(--color-bone-cream);
+    box-shadow: var(--pixel-shadow-taupe);
+  }
+
+  .band-black .sticker-card-elevated {
+    box-shadow: 7px 7px 0 var(--color-ash-taupe);
+  }
+
+  .band-black .sticker-card-ink {
+    border-color: var(--color-bone-cream);
+    box-shadow: 6px 6px 0 var(--color-ash-taupe);
+  }
+
+  /* On the black sheet, buttons cast a crisp Bone Cream / Ash Taupe shadow. */
+  .band-black .pill:not(.pill-outline) {
+    border-color: var(--color-bone-cream);
+    box-shadow: 3px 3px 0 var(--color-bone-cream);
+  }
+
+  .band-black .pill-outline {
+    border-color: var(--color-bone-cream);
+    box-shadow: 3px 3px 0 var(--color-ash-taupe);
+  }
+
+  .band-black .pill:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--color-bone-cream);
+  }
+
+  .band-black .tag {
+    border-color: var(--color-bone-cream);
+    box-shadow: 2px 2px 0 var(--color-ash-taupe);
+  }
+
+  /* Tags seated inside a Bone Cream card on a black band revert to dark ink. */
+  .band-black .sticker-card .tag {
+    border-color: var(--color-void-black);
+    box-shadow: 2px 2px 0 var(--color-void-black);
+  }
+
+  /* Classic 1-bit pixel dialog double border (Macintosh / Playdate style). */
+  .pixel-dialog-frame {
+    border: 2px solid var(--color-void-black);
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+    box-shadow:
+      inset 0 0 0 3px var(--color-bone-cream),
+      inset 0 0 0 5px var(--color-void-black),
+      8px 8px 0 var(--color-void-black);
+  }
+
+  /* 1-bit 50% checkerboard dithered scrim behind modals — pure pixel art,
+     zero opacity blur or muddy gray overlay. */
+  .pixel-scrim {
+    background-color: transparent;
+    background-image: conic-gradient(
+      var(--color-void-black) 90deg,
+      transparent 90deg 180deg,
+      var(--color-void-black) 180deg 270deg,
+      transparent 270deg
+    );
+    background-size: 4px 4px;
+  }
+
+  /* Classic 1-bit Macintosh / Playdate horizontal titlebar pinstripes for
+     evidence frames and dialog headers. */
+  .pixel-titlebar-stripes {
+    height: 10px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      currentColor 0 2px,
+      transparent 2px 4px
+    );
+  }
+
+  /* Interactive card & menu-row feedback. */
+  .sticker-card-link {
+    transition:
+      background-color var(--dur-ui) steps(2, end),
+      color var(--dur-ui) steps(2, end),
+      border-color var(--dur-ui) steps(2, end),
+      transform var(--dur-ui) steps(2, end),
+      box-shadow var(--dur-ui) steps(2, end);
+  }
+
+  .sticker-card-link:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--color-void-black);
+  }
+
+  .sheet-row {
+    transition:
+      background-color var(--dur-ui) steps(2, end),
+      color var(--dur-ui) steps(2, end);
+  }
+
+  /* Crisp 2x2 square pixel dot-matrix drafting grid reserved for the Hero canvas. */
+  .pixel-canvas-dots {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2' fill='%23c3bdb3'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-position: 0 0;
+  }
+
+  /* 3-row 4px-pixel ordered Bayer dither seam transitioning smoothly into
+     each full-bleed band without adding gradients or a fifth color. */
+  .dither-seam {
+    position: absolute;
+    inset-inline: 0;
+    top: -12px;
+    height: 12px;
+    z-index: 20;
+    pointer-events: none;
+    background-repeat: repeat-x;
+    background-position: left top;
+  }
+
+  .dither-seam-cream {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='4' height='4' fill='%23ebe4d8'/%3E%3Crect x='0' y='4' width='4' height='4' fill='%23ebe4d8'/%3E%3Crect x='8' y='4' width='4' height='4' fill='%23ebe4d8'/%3E%3Crect x='0' y='8' width='4' height='4' fill='%23ebe4d8'/%3E%3Crect x='4' y='8' width='4' height='4' fill='%23ebe4d8'/%3E%3Crect x='12' y='8' width='4' height='4' fill='%23ebe4d8'/%3E%3C/svg%3E");
+  }
+
+  .dither-seam-taupe {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='4' height='4' fill='%23c3bdb3'/%3E%3Crect x='0' y='4' width='4' height='4' fill='%23c3bdb3'/%3E%3Crect x='8' y='4' width='4' height='4' fill='%23c3bdb3'/%3E%3Crect x='0' y='8' width='4' height='4' fill='%23c3bdb3'/%3E%3Crect x='4' y='8' width='4' height='4' fill='%23c3bdb3'/%3E%3Crect x='12' y='8' width='4' height='4' fill='%23c3bdb3'/%3E%3C/svg%3E");
+  }
+
+  .dither-seam-black {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='4' height='4' fill='%23000000'/%3E%3Crect x='0' y='4' width='4' height='4' fill='%23000000'/%3E%3Crect x='8' y='4' width='4' height='4' fill='%23000000'/%3E%3Crect x='0' y='8' width='4' height='4' fill='%23000000'/%3E%3Crect x='4' y='8' width='4' height='4' fill='%23000000'/%3E%3Crect x='12' y='8' width='4' height='4' fill='%23000000'/%3E%3C/svg%3E");
+  }
+
+  /* Ensure raster/SVG pixel art never gets bilinearly blurred. */
+  .pixel-crisp {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Crisp compact sizing for fine pointers. */
+@media (pointer: fine) {
+  .pill {
+    min-height: 0;
+    padding: 10px 14px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--color-void-black);
+  }
+
+  .pill-outline:hover {
+    background-color: var(--color-void-black);
+    color: var(--color-bone-cream);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--color-void-black);
+  }
+
+  .band-black .pill:hover {
+    box-shadow: 4px 4px 0 var(--color-bone-cream);
+  }
+
+  .band-black .pill-outline:hover {
+    border-color: var(--color-bone-cream);
+    box-shadow: 4px 4px 0 var(--color-bone-cream);
+  }
+
+  .logo-mark:hover {
+    background-color: var(--color-void-black);
+    color: var(--color-bone-cream);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--color-void-black);
+  }
+
+  .sticker-card-link:hover {
+    background-color: var(--color-void-black);
+    color: var(--color-bone-cream);
+    border-color: var(--color-void-black);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--color-ash-taupe);
+  }
+
+  .sticker-card-link-ink:hover {
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+    border-color: var(--color-void-black);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--color-ash-taupe);
+  }
+
+  .sheet-row:hover {
+    background-color: var(--color-bone-cream);
+    color: var(--color-void-black);
+  }
+
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Seamless marquee loop. */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Pixel motion system — crisp stepped sprite movement & snappy entrances.
+   Only transform and opacity animate; every animation stops cleanly under
+   prefers-reduced-motion.
+--------------------------------------------------------------------------- */
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes curtain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* 8-bit sprite idle bob: moves in discrete integer pixel jumps. */
+@keyframes sticker-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--sticker-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--sticker-rot, 0deg));
+  }
+}
+
+/* Stepped pixel ribbon pulse (4px horizontal / vertical pixel ticks). */
+@keyframes ribbon-drift {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(8px, -4px);
+  }
+}
+
+/* Classic blinking status pixel LED / terminal cursor. */
+@keyframes pixel-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.intro-rise {
+  animation: intro-rise var(--dur-intro) steps(6, end)
+    var(--intro-delay, 0s) both;
+}
+
+.intro-fade {
+  animation: intro-fade var(--dur-intro) steps(5, end)
+    var(--intro-delay, 0s) both;
+}
+
+.intro-marquee {
+  animation: marquee-in 320ms steps(6, end) both;
+}
+
+.route-enter {
+  animation: route-in var(--dur-route) steps(6, end) both;
+}
+
+.pixel-blink {
+  animation: pixel-blink 1.1s steps(2, end) infinite;
+}
+
+/* Stepped black cartridge curtain that pulls away in crisp 10-step frames. */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  transform-origin: right center;
+  background-color: var(--color-void-black);
+  animation: curtain var(--dur-wipe) steps(10, end) both;
+}
+
+.page-wipe[data-first="true"] {
+  animation-duration: 560ms;
+}
+
+/* Stepped sprite float: integer pixel ticks, rotation preserved. */
+.sticker-float {
+  transform: rotate(var(--sticker-rot, 0deg));
+  animation: sticker-float var(--float-duration, 2.8s) var(--ease-float)
+    var(--float-delay, 0s) infinite both;
+}
+
+.ribbon-drift {
+  animation: ribbon-drift 8s steps(4, end) infinite;
+}
+
+/* Scroll reveals gated on scripting so static HTML is always readable. */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 280ms steps(5, end),
+      transform 280ms steps(5, end);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .sticker-float,
+  .ribbon-drift,
+  .intro-rise,
+  .intro-fade,
+  .intro-marquee,
+  .route-enter,
+  .page-wipe,
+  .pixel-blink {
+    animation: none;
+  }
+
+  .page-wipe,
+  .scroll-progress {
+    display: none;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .pill,
+  .pill-outline,
+  .logo-mark,
+  .sticker-card-link,
+  .sheet-row {
+    transition-duration: 0ms;
+  }
+}

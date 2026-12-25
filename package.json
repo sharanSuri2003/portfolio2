@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node -e \"const fs=require('fs');fs.cpSync('public','.next/standalone/public',{recursive:true});fs.cpSync('.next/static','.next/standalone/.next/static',{recursive:true});\" && node .next/standalone/server.js",
+    "typecheck": "tsc --noEmit",
+    "new-demo": "node scripts/new-demo.mjs",
+    "check-demos": "node scripts/check-demos.mjs",
     "lint": "next lint"
   },
   "dependencies": {
@@ -24,7 +27,6 @@
     "tailwind-merge": "^3.3.0"
   },
   "devDependencies": {
-    "@flydotio/dockerfile": "^0.7.10",
     "@tailwindcss/postcss": "^4.1.7",
     "@types/node": "^20",
     "@types/react": "^19",

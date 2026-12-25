@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://sharansuri.in/sitemap.xml

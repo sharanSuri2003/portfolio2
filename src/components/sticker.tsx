@@ -1,73 +1,156 @@
 import { cn } from "@/lib/utils";
 
 /**
- * A hand-cut sticker. Four fills, all from the existing palette, 20px radius,
- * a 1px outline. Glyphs are the fewest bold shapes that still read as the
- * object. They sit rotated, off the grid, and never carry a label. On the
- * black sheet the outline flips to cream, whatever the fill.
+ * Hand-crafted 16x16 pixel-art cartridge stamp tiles.
+ * Kept strictly orthogonal to the pixel grid (0deg) so every SVG pixel edge
+ * stays razor sharp; `rotate` still seeds deterministic desynchronised stepped
+ * sprite bobbing so the stickers never bounce in unison.
  */
 
 export type StickerKind = "rocket" | "coin" | "wallet" | "check";
 export type StickerFill = "red" | "cream" | "taupe" | "black";
 
 const fillClass: Record<StickerFill, string> = {
-  red: "bg-alarm-red text-void-black border-void-black",
-  cream: "bg-bone-cream text-void-black border-void-black",
-  taupe: "bg-ash-taupe text-void-black border-void-black",
-  black: "bg-void-black text-bone-cream border-bone-cream",
+  red: "bg-alarm-red text-void-black border-void-black shadow-[4px_4px_0_#000000]",
+  cream: "bg-bone-cream text-void-black border-void-black shadow-[4px_4px_0_#000000]",
+  taupe: "bg-ash-taupe text-void-black border-void-black shadow-[4px_4px_0_#000000]",
+  black: "bg-void-black text-bone-cream border-bone-cream shadow-[4px_4px_0_#c3bdb3]",
 };
 
 function Glyph({ kind }: { kind: StickerKind }) {
   if (kind === "rocket") {
     return (
-      <svg viewBox='0 0 48 48' className='h-[58%] w-[58%]' aria-hidden>
-        <path
-          fill='currentColor'
-          d='M24 4c6 6 8 14 8 20 0 2-2 6-2 6h-4s2-4 2-6c0-4-1.2-10-4-16zm0 0c-6 6-8 14-8 20 0 2 2 6 2 6h4s-2-4-2-6c0-4 1.2-10 4-16z'
-        />
-        <path fill='currentColor' d='M16 30h16l4 8H12l4-8z' />
-        <circle cx='24' cy='22' r='3' fill='none' stroke='currentColor' strokeWidth='2' />
-        <path fill='currentColor' d='M20 38h8l-1 6h-6l-1-6z' />
+      <svg
+        viewBox='0 0 16 16'
+        className='pixel-crisp h-[62%] w-[62%]'
+        shapeRendering='crispEdges'
+        fill='currentColor'
+        aria-hidden
+      >
+        <rect x='7' y='0' width='2' height='1' />
+        <rect x='6' y='1' width='4' height='1' />
+        <rect x='5' y='2' width='6' height='2' />
+        <rect x='4' y='4' width='8' height='1' />
+        {/* Hollow 2x2 pixel porthole */}
+        <rect x='4' y='5' width='3' height='2' />
+        <rect x='9' y='5' width='3' height='2' />
+        <rect x='4' y='7' width='8' height='1' />
+        <rect x='3' y='8' width='10' height='1' />
+        {/* Swept pixel fins + core */}
+        <rect x='2' y='9' width='3' height='1' />
+        <rect x='6' y='9' width='4' height='4' />
+        <rect x='11' y='9' width='3' height='1' />
+        <rect x='2' y='10' width='2' height='1' />
+        <rect x='12' y='10' width='2' height='1' />
+        <rect x='2' y='11' width='1' height='1' />
+        <rect x='13' y='11' width='1' height='1' />
+        {/* Pixel thruster exhaust */}
+        <rect x='5' y='13' width='1' height='1' />
+        <rect x='7' y='13' width='2' height='1' />
+        <rect x='10' y='13' width='1' height='1' />
+        <rect x='6' y='14' width='1' height='1' />
+        <rect x='9' y='14' width='1' height='1' />
+        <rect x='7' y='15' width='2' height='1' />
       </svg>
     );
   }
 
   if (kind === "coin") {
     return (
-      <svg viewBox='0 0 48 48' className='h-[62%] w-[62%]' aria-hidden>
-        <circle cx='24' cy='24' r='14' fill='none' stroke='currentColor' strokeWidth='3' />
-        <circle cx='24' cy='24' r='8' fill='none' stroke='currentColor' strokeWidth='2' />
-        <path
-          d='M24 16v16M20 20c1.2-1.4 2.4-2 4-2 2.4 0 4 1.2 4 3s-1.6 2.6-4 3-4 1.4-4 3 1.6 3 4 3c1.6 0 2.8-.6 4-2'
-          fill='none'
-          stroke='currentColor'
-          strokeWidth='2'
-          strokeLinecap='round'
-        />
+      <svg
+        viewBox='0 0 16 16'
+        className='pixel-crisp h-[64%] w-[64%]'
+        shapeRendering='crispEdges'
+        fill='currentColor'
+        aria-hidden
+      >
+        {/* Stepped octagonal coin outer rim */}
+        <rect x='5' y='0' width='6' height='1' />
+        <rect x='3' y='1' width='2' height='1' />
+        <rect x='11' y='1' width='2' height='1' />
+        <rect x='2' y='2' width='1' height='1' />
+        <rect x='13' y='2' width='1' height='1' />
+        <rect x='1' y='3' width='1' height='2' />
+        <rect x='14' y='3' width='1' height='2' />
+        <rect x='0' y='5' width='1' height='6' />
+        <rect x='15' y='5' width='1' height='6' />
+        <rect x='1' y='11' width='1' height='2' />
+        <rect x='14' y='11' width='1' height='2' />
+        <rect x='2' y='13' width='1' height='1' />
+        <rect x='13' y='13' width='1' height='1' />
+        <rect x='3' y='14' width='2' height='1' />
+        <rect x='11' y='14' width='2' height='1' />
+        <rect x='5' y='15' width='6' height='1' />
+        {/* Inner coin bevel */}
+        <rect x='5' y='2' width='6' height='1' />
+        <rect x='3' y='3' width='2' height='1' />
+        <rect x='11' y='3' width='2' height='1' />
+        <rect x='2' y='4' width='1' height='8' />
+        <rect x='13' y='4' width='1' height='8' />
+        <rect x='3' y='12' width='2' height='1' />
+        <rect x='11' y='12' width='2' height='1' />
+        <rect x='5' y='13' width='6' height='1' />
+        {/* Crisp pixel $ emblem */}
+        <rect x='7' y='4' width='2' height='1' />
+        <rect x='6' y='5' width='4' height='1' />
+        <rect x='6' y='6' width='2' height='1' />
+        <rect x='6' y='7' width='4' height='1' />
+        <rect x='8' y='8' width='2' height='1' />
+        <rect x='6' y='9' width='4' height='1' />
+        <rect x='7' y='10' width='2' height='1' />
       </svg>
     );
   }
 
   if (kind === "wallet") {
     return (
-      <svg viewBox='0 0 48 48' className='h-[62%] w-[62%]' aria-hidden>
-        <rect x='8' y='14' width='32' height='22' rx='4' fill='none' stroke='currentColor' strokeWidth='3' />
-        <path d='M8 20h32' stroke='currentColor' strokeWidth='3' />
-        <circle cx='32' cy='27' r='2' fill='currentColor' />
+      <svg
+        viewBox='0 0 16 16'
+        className='pixel-crisp h-[64%] w-[64%]'
+        shapeRendering='crispEdges'
+        fill='currentColor'
+        aria-hidden
+      >
+        <rect x='2' y='2' width='12' height='1' />
+        <rect x='1' y='3' width='1' height='10' />
+        <rect x='14' y='3' width='1' height='10' />
+        <rect x='2' y='4' width='12' height='1' />
+        {/* Side clasp pocket */}
+        <rect x='10' y='6' width='4' height='1' />
+        <rect x='9' y='7' width='1' height='3' />
+        <rect x='11' y='8' width='2' height='1' />
+        <rect x='10' y='10' width='4' height='1' />
+        {/* Pixel stitching */}
+        <rect x='3' y='11' width='2' height='1' />
+        <rect x='6' y='11' width='2' height='1' />
+        <rect x='9' y='11' width='2' height='1' />
+        <rect x='2' y='13' width='12' height='1' />
       </svg>
     );
   }
 
   return (
-    <svg viewBox='0 0 48 48' className='h-[58%] w-[58%]' aria-hidden>
-      <path
-        d='M12 25l8 8 16-18'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='4'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-      />
+    <svg
+      viewBox='0 0 16 16'
+      className='pixel-crisp h-[62%] w-[62%]'
+      shapeRendering='crispEdges'
+      fill='currentColor'
+      aria-hidden
+    >
+      <rect x='13' y='2' width='2' height='1' />
+      <rect x='12' y='3' width='3' height='1' />
+      <rect x='11' y='4' width='3' height='1' />
+      <rect x='10' y='5' width='3' height='1' />
+      <rect x='9' y='6' width='3' height='1' />
+      <rect x='1' y='7' width='2' height='1' />
+      <rect x='8' y='7' width='3' height='1' />
+      <rect x='1' y='8' width='3' height='1' />
+      <rect x='7' y='8' width='3' height='1' />
+      <rect x='2' y='9' width='3' height='1' />
+      <rect x='6' y='9' width='3' height='1' />
+      <rect x='3' y='10' width='5' height='1' />
+      <rect x='4' y='11' width='3' height='1' />
+      <rect x='5' y='12' width='1' height='1' />
     </svg>
   );
 }
@@ -80,34 +163,34 @@ export default function Sticker({
 }: {
   kind: StickerKind;
   fill: StickerFill;
-  /** Degrees. Kept small so the sticker still reads as stuck on, not spinning. */
+  /** Seeds deterministic stepped-animation offset; tile stays pixel-aligned. */
   rotate?: number;
   className?: string;
 }) {
-  // Deterministic variation so the collage breathes out of sync instead of
-  // bobbing as one object. The rotation lives in a custom property because the
-  // float keyframe owns `transform` and must still carry the tilt.
   const seed = Math.abs(rotate) + kind.length * 3;
-  const delay = (seed % 9) * 0.28;
-  const duration = 5 + (seed % 5) * 0.65;
+  const delay = (seed % 7) * 0.32;
+  const duration = 2.4 + (seed % 4) * 0.45;
 
   return (
     <span
       aria-hidden
       className={cn(
-        "sticker-float absolute z-0 flex size-[64px] items-center justify-center rounded-sticker border md:size-[84px]",
+        "sticker-float absolute z-0 flex size-[58px] items-center justify-center border-2 md:size-[76px]",
         fillClass[fill],
-        "in-[.band-black]:border-bone-cream",
+        "in-[.band-black]:border-bone-cream in-[.band-black]:shadow-[4px_4px_0_#c3bdb3]",
         className
       )}
       style={
         {
-          "--sticker-rot": `${rotate}deg`,
+          "--sticker-rot": "0deg",
           "--float-delay": `${delay.toFixed(2)}s`,
           "--float-duration": `${duration.toFixed(2)}s`,
         } as React.CSSProperties
       }
     >
+      {/* Subtle 2px solid inner corner pixel pips for authentic cartridge badge detail */}
+      <span className='pointer-events-none absolute top-[4px] left-[4px] size-[2px] bg-current' />
+      <span className='pointer-events-none absolute right-[4px] bottom-[4px] size-[2px] bg-current' />
       <Glyph kind={kind} />
     </span>
   );

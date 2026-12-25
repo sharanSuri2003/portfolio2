@@ -84,6 +84,18 @@ export default function ProjectsPage() {
               rel='noopener noreferrer'
               className='sticker-card sticker-card-link sticker-card-elevated block overflow-hidden p-0'
             >
+              <div className='flex items-center gap-12 border-b-2 border-current px-16 py-8'>
+                <span className='eyebrow shrink-0'>
+                  {project.id} / {project.title}
+                </span>
+                <span
+                  aria-hidden
+                  className='pixel-titlebar-stripes flex-1'
+                />
+                <span className='eyebrow shrink-0 leading-none' aria-hidden>
+                  ↗
+                </span>
+              </div>
               <Image
                 src={project.image}
                 alt={`${project.title}, ${project.discipline}`}
@@ -110,7 +122,7 @@ export default function ProjectsPage() {
         <p className='mt-16 max-w-[40rem] text-subheading'>
           Everything half-finished lives on GitHub until it earns a page here.
         </p>
-        <div className='mt-24 flex flex-wrap gap-8'>
+        <div className='mt-24 flex flex-wrap gap-12'>
           <Button asChild>
             <a href={site.github} target='_blank' rel='noopener noreferrer'>
               Browse GitHub

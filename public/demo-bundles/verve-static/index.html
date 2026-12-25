@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Verve Roasters — Seasonal Subscription Preview</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <span class="brand">VERVE ROASTERS</span>
+        <span class="pill">Static HTML/CSS/JS Demo</span>
+      </div>
+    </header>
+
+    <main class="container hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Small-batch · Roasted every Tuesday</p>
+        <h1>Single-origin coffee timed to your morning pour.</h1>
+        <p class="lead">
+          A self-contained static HTML/CSS/JS bundle served cleanly at
+          <code>/demos/verve-static</code> with zero React or portfolio CSS
+          dependencies.
+        </p>
+      </div>
+
+      <section class="card" aria-label="Subscription configurator">
+        <div class="control">
+          <label for="roast">Roast Profile</label>
+          <select id="roast">
+            <option value="light" data-price="19">
+              Light Filter — Ethiopia Guji ($19 / bag)
+            </option>
+            <option value="medium" data-price="18" selected>
+              Balanced Espresso — Colombia Huila ($18 / bag)
+            </option>
+            <option value="decaf" data-price="17">
+              Sugarcane Decaf — Tolima ($17 / bag)
+            </option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="bags">Bags per delivery: <strong id="bags-label">2</strong></label>
+          <input id="bags" type="range" min="1" max="6" value="2" />
+        </div>
+
+        <div class="control">
+          <label for="cadence">Cadence</label>
+          <div class="cadence-row" id="cadence">
+            <button type="button" data-weeks="1">Weekly</button>
+            <button type="button" data-weeks="2" class="is-active">
+              Every 2 weeks
+            </button>
+            <button type="button" data-weeks="4">Monthly</button>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div>
+            <span class="summary-label">Per delivery (10% subscriber savings)</span>
+            <p class="summary-price" id="total-price">$32.40</p>
+          </div>
+          <button type="button" class="cta" id="reserve-btn">
+            Preview Box
+          </button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

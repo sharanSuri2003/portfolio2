@@ -3,10 +3,8 @@
 import { useEffect, useState } from "react";
 
 /**
- * A reading-progress hairline pinned to the top edge of the chrome, drawn in
- * Bone Cream on the black marquee. It is scroll-linked — direct manipulation,
- * not a loop and not a reveal: nothing is hidden or translated. Hidden
- * entirely under prefers-reduced-motion.
+ * Segmented 4px pixel-block reading progress bar pinned along the top edge
+ * of the black marquee strip. Tracks scroll 1:1 and hides under reduced motion.
  */
 export default function ScrollProgress() {
   const [progress, setProgress] = useState(0);
@@ -29,11 +27,15 @@ export default function ScrollProgress() {
   return (
     <div
       aria-hidden
-      className='scroll-progress pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px]'
+      className='scroll-progress pointer-events-none absolute inset-x-0 top-0 z-10 h-[4px]'
     >
       <div
-        className='h-full bg-bone-cream'
-        style={{ width: `${progress * 100}%` }}
+        className='h-full'
+        style={{
+          width: `${progress * 100}%`,
+          backgroundImage:
+            "repeating-linear-gradient(to right, var(--color-bone-cream) 0 6px, transparent 6px 8px)",
+        }}
       />
     </div>
   );

@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 import { nav, site } from "@/lib/content";
 
 /**
- * Logo left, pills in the middle, the filled resume action on the right.
- * Below md the pills collapse behind the plus badge — the row does not wrap
- * into a second line and start competing with the display type.
+ * Square pixel logo seal on the left, crisp stepped pixel tabs in the center,
+ * and the primary Resume action on the right. Active routes show an Alarm Red
+ * 6px hardware pip inside the dark tab.
  */
 export default function Nav() {
   const pathname = usePathname();
@@ -20,10 +20,10 @@ export default function Nav() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <div className='border-b border-void-black bg-bone-cream text-void-black'>
+    <div className='border-b-2 border-void-black bg-bone-cream text-void-black'>
       <nav
         aria-label='Primary'
-        className='intro-rise page-frame flex h-[64px] items-center gap-12'
+        className='intro-rise page-frame flex h-[66px] items-center gap-12'
         style={{ "--intro-delay": "60ms" } as React.CSSProperties}
       >
         <Link href='/' className='logo-mark' aria-label={site.name}>
@@ -31,18 +31,27 @@ export default function Nav() {
         </Link>
         <p className='eyebrow hidden sm:block'>Vol. 01</p>
 
-        <ul className='hidden flex-1 items-center justify-center gap-4 md:flex'>
-          {nav.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={cn("pill", isActive(item.href) ? "" : "pill-outline")}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+        <ul className='hidden flex-1 items-center justify-center gap-8 md:flex'>
+          {nav.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn("pill", active ? "" : "pill-outline")}
+                >
+                  {active ? (
+                    <span
+                      aria-hidden
+                      className='inline-block size-[6px] flex-none bg-alarm-red'
+                    />
+                  ) : null}
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className='ml-auto flex items-center gap-8 md:ml-0'>
@@ -70,24 +79,30 @@ export default function Nav() {
       {open ? (
         <div
           id='nav-overflow'
-          className='border-t border-void-black px-16 py-16 md:hidden'
+          className='border-t-2 border-void-black bg-bone-cream px-16 py-16 md:hidden'
         >
           <ul className='flex flex-col gap-8'>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "pill w-full",
-                    isActive(item.href) ? "" : "pill-outline"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {nav.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={cn("pill w-full", active ? "" : "pill-outline")}
+                  >
+                    {active ? (
+                      <span
+                        aria-hidden
+                        className='inline-block size-[6px] flex-none bg-alarm-red'
+                      />
+                    ) : null}
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ) : null}

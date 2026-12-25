@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bowlby_One, Inter } from "next/font/google";
+import { IBM_Plex_Mono, Jersey_10, Silkscreen } from "next/font/google";
 import "./globals.css";
 import Marquee from "@/components/marquee";
 import Nav from "@/components/nav";
@@ -9,17 +9,25 @@ import ScrollProgress from "@/components/scroll-progress";
 import SiteFooter from "@/components/site-footer";
 import { site } from "@/lib/content";
 
-// Stand-in for Lateral. One heavy cut, inflated, display only.
-const bowlby = Bowlby_One({
-  variable: "--font-bowlby",
+// Tall, chunky bitmap display face for monumental pixel headlines and stat numerals.
+const jersey = Jersey_10({
+  variable: "--font-jersey",
   subsets: ["latin"],
   weight: "400",
 });
 
-// Stand-in for Aeonik Pro. Weights 500 and 700 carry UI and prose.
-const inter = Inter({
-  variable: "--font-inter",
+// Crisp 8-bit geometric pixel face for nav, pills, eyebrows, tags, and folio rails.
+const silkscreen = Silkscreen({
+  variable: "--font-silkscreen",
   subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
+// Technical manual monospace for effortlessly legible prose and role details.
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
 const siteUrl = "https://sharansuri.in";
@@ -74,10 +82,10 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-// next/font variables sit on <html> so --font-bowlby and --font-inter exist
-// at :root. The stacks in globals.css reference them; an undefined variable
-// computes to guaranteed-invalid and is inherited that way.
-const fontVars = `${bowlby.variable} ${inter.variable}`;
+// next/font variables sit on <html> so --font-jersey, --font-silkscreen, and
+// --font-plex-mono exist at :root. The stacks in globals.css reference them;
+// an undefined variable computes to guaranteed-invalid and is inherited that way.
+const fontVars = `${jersey.variable} ${silkscreen.variable} ${plexMono.variable}`;
 
 export default function RootLayout({
   children,
