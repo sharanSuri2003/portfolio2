@@ -99,6 +99,21 @@ export const demos: DemoMeta[] = [
     colorScheme: "light",
     tags: ["example", "static-bundle", "ecommerce"],
   },
+  {
+    slug: "harmony-chocolates",
+    title: "Harmony Chocolates — Storefront Concept",
+    client: "Harmony Chocolates",
+    description:
+      "Interactive storefront revamp concept for Harmony Chocolates by Aayush Sapra featuring an auto-cycling flavour stage, custom 3-slot hamper builder, makhana pairings, and animated cart drawer.",
+    kind: "react",
+    status: "active",
+    visibility: "unlisted",
+    createdAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    themeColor: "#241418",
+    colorScheme: "dark",
+    tags: ["storefront", "food-and-beverage", "ecommerce"],
+  },
   // __NEW_DEMO_ENTRY__
 ];
 

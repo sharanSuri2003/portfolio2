@@ -173,7 +173,13 @@ function main() {
   // Ensure every folder under src/app/(demos)/demos/<slug> is registered
   if (fs.existsSync(DEMOS_APP_DIR)) {
     for (const entry of fs.readdirSync(DEMOS_APP_DIR, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.name.startsWith("_")) continue;
+      if (
+        !entry.isDirectory() ||
+        entry.name.startsWith("_") ||
+        entry.name.startsWith("[")
+      ) {
+        continue;
+      }
       if (!seenSlugs.has(entry.name)) {
         errors.push(
           `Route directory src/app/(demos)/demos/${entry.name} is not registered in src/lib/demos.ts.`

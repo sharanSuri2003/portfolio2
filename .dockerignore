@@ -10,6 +10,10 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+data
+*.db
+*.db-wal
+*.db-shm
 Dockerfile
 docker-compose.yml
 .dockerignore

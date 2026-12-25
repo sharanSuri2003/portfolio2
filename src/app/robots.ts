@@ -9,9 +9,18 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Keep raw static demo bundle folders out of search indexes directly;
-      // individual /demos/<slug> pages control indexing via meta robots tags.
-      disallow: ["/demo-bundles/"],
+      // Keep raw static demo bundle folders and private admin/auth routes
+      // out of search indexes. Individual /demos/<slug> pages control indexing
+      // dynamically via meta robots tags.
+      disallow: [
+        "/demo-bundles/",
+        "/login",
+        "/admin",
+        "/admin/",
+        "/api/admin/",
+        "/api/auth/",
+        "/api/demos/",
+      ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

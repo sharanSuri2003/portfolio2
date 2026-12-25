@@ -26,15 +26,19 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
+ENV DATABASE_PATH=/app/data/portfolio.db
+
+# Verify built-in node:sqlite is present in the runtime image.
+RUN node -e "if (typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('node:sqlite')) { console.error('node:sqlite is required (Node >= 22.13)'); process.exit(1); }"
 
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
-# Pre-create .next/cache/images with ownership so Next.js Image Optimization
-# can write cached assets as the non-root nextjs user.
-RUN mkdir -p .next/cache/images && chown -R nextjs:nodejs .next
+# Pre-create .next/cache/images and /app/data with nextjs ownership so Image
+# Optimization cache and the mounted SQLite volume are writable by uid 1001.
+RUN mkdir -p .next/cache/images /app/data && chown -R nextjs:nodejs .next /app/data
 
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static

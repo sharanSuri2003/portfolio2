@@ -3,6 +3,11 @@ import type { Metadata } from "next";
 import { NOINDEX_ROBOTS, SITE_URL } from "@/lib/demos";
 import "./demos.css";
 
+// Always render client demo routes dynamically so live /admin overrides
+// (archive, expiry, passcode gate, visibility, visit tracking) apply instantly
+// without rebuilding.
+export const dynamic = "force-dynamic";
+
 /**
  * Isolated root layout for standalone client demos under /demos/*.
  *

@@ -1,31 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { getDemoPath, getPublicDemos, NOINDEX_ROBOTS } from "@/lib/demos";
+import { NOINDEX_ROBOTS } from "@/lib/demos";
+import { getLivePublicDemos } from "@/lib/server/demos-store";
 
-const publicDemos = getPublicDemos();
+export const dynamic = "force-dynamic";
 
-export const metadata: Metadata =
-  publicDemos.length > 0
-    ? {
-        title: "Public Demos",
-        description: "Selected interactive web demos and client showcases.",
-        robots: { index: true, follow: true },
-      }
-    : {
-        title: "Client Previews",
-        description: "Private client previews are accessible by direct link.",
-        robots: NOINDEX_ROBOTS,
-      };
+export async function generateMetadata(): Promise<Metadata> {
+  const publicDemos = getLivePublicDemos();
+
+  if (publicDemos.length > 0) {
+    return {
+      title: "Public Demos",
+      description: "Selected interactive web demos and client showcases.",
+      robots: { index: true, follow: true },
+    };
+  }
+
+  return {
+    title: "Client Previews",
+    description: "Private client previews are accessible by direct link.",
+    robots: NOINDEX_ROBOTS,
+  };
+}
 
 /**
- * Privacy-safe index for `/demos`.
+ * Privacy-safe live index for `/demos`.
  *
- * Unlisted, draft, and archived client demos are NEVER exposed here.
- * Only demos explicitly marked `status: "active"` and `visibility: "public"`
+ * Unlisted, draft, expired, and archived client demos are NEVER exposed here.
+ * Only demos explicitly active, non-expired, and marked `visibility: "public"`
  * appear in the showcase list.
  */
 export default function DemosIndexPage() {
+  const publicDemos = getLivePublicDemos();
+
   if (publicDemos.length === 0) {
     return (
       <main className='flex min-h-dvh items-center justify-center bg-neutral-950 px-6 text-neutral-100'>
@@ -77,7 +85,7 @@ export default function DemosIndexPage() {
           {publicDemos.map((demo) => (
             <li key={demo.slug}>
               <Link
-                href={getDemoPath(demo.slug)}
+                href={demo.sharePath}
                 className='group flex h-full flex-col rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 transition hover:border-neutral-600 hover:bg-neutral-900'
               >
                 <p className='text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase'>

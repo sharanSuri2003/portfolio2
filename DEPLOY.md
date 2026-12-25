@@ -55,11 +55,26 @@ git clone https://github.com/sharanSuri2003/portfolio2.git /opt/sharansuri
 cd /opt/sharansuri
 ```
 
-(Optional) Create `.env` from `.env.example` if you need a custom port or URL (defaults work out of the box):
+(Optional) Create `.env` from `.env.example` and configure private admin credentials (required if you want to sign in at `https://sharansuri.in/login`):
 
 ```bash
 cp .env.example .env
+# Generate a colon-delimited scrypt password hash + 32-byte SESSION_SECRET:
+npm run hash-password
+# Paste ADMIN_PASSWORD_HASH=... and SESSION_SECRET=... into .env
+# Keep DATABASE_PATH=/app/data/portfolio.db (the Docker container default).
+chmod 600 .env
 ```
+
+> **Admin & SQLite persistence notes:**
+> - `docker-compose.yml` mounts a persistent named Docker volume (`portfolio_data:/app/data`) whose ownership is pre-seeded to `nextjs:nodejs` (`1001:1001`) by the `Dockerfile`. Your SQLite database (WAL mode), admin sessions, live demo overrides, managed links, and visit logs survive every redeploy.
+> - `/login` and `/admin` are intentionally unlinked from the public portfolio, emit `noindex, nofollow`, and are disallowed in `robots.txt`.
+> - To back up SQLite cleanly on the VPS (WAL-safe):
+>   ```bash
+>   docker compose exec web node -e "const { DatabaseSync } = process.getBuiltinModule('node:sqlite'); const db = new DatabaseSync('/app/data/portfolio.db'); db.exec(\"VACUUM INTO '/tmp/portfolio-backup.db'\");"
+>   docker compose cp web:/tmp/portfolio-backup.db "./portfolio-backup-$(date +%F).db"
+>   docker compose exec web rm -f /tmp/portfolio-backup.db
+>   ```
 
 ### Step 2: Build and start the Next.js container
 

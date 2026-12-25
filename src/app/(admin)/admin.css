@@ -1,0 +1,17 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../../components/admin";
+
+@layer base {
+  body {
+    font-family: var(--font-admin-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-admin-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}

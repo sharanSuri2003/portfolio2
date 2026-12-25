@@ -18,8 +18,19 @@ services:
       PORT: 3000
       NEXT_TELEMETRY_DISABLED: ${NEXT_TELEMETRY_DISABLED:-1}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://sharansuri.in}
+      DATABASE_PATH: ${DATABASE_PATH:-/app/data/portfolio.db}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_COOKIE_SECURE: ${ADMIN_COOKIE_SECURE:-}
+    volumes:
+      # Persistent SQLite volume (auto-inherits uid 1001:1001 from /app/data in Dockerfile).
+      - portfolio_data:/app/data
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
+
+volumes:
+  portfolio_data:

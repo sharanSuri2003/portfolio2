@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "new-demo": "node scripts/new-demo.mjs",
     "check-demos": "node scripts/check-demos.mjs",
+    "hash-password": "node scripts/hash-password.mjs",
     "lint": "next lint"
   },
   "dependencies": {

@@ -10,6 +10,7 @@ This file provides guidance to AI coding agents when working with code in this r
 - `npm run typecheck` — run `tsc --noEmit`
 - `npm run new-demo -- <slug> ...` — scaffold a new isolated client demo (React or static HTML bundle) and register it in `src/lib/demos.ts`
 - `npm run check-demos` — validate the client demo registry, routes, and static bundles and print shareable URLs
+- `npm run hash-password` — generate a Docker-safe scrypt `ADMIN_PASSWORD_HASH` and `SESSION_SECRET` for the private `/admin` dashboard
 - `npm run lint` — defined in package.json, but ESLint is **not installed** as a dependency, so this command currently errors
 
 There is no working linter and no test framework in this project.
@@ -31,12 +32,16 @@ Personal portfolio and client demo host built with Next.js 15 (App Router), Reac
 
 `src/lib/content.ts` is the single source of truth for every fact the portfolio states — roles, projects, stats, contact details, nav items. Pages are layout only. Change copy there, not in a page.
 
-Routes are split into two isolated App Router root layouts via route groups:
+Routes are split into three isolated App Router root layouts via route groups:
 
 - `src/app/(portfolio)/` — personal portfolio routes: `/` (home), `/work`, `/projects`, `/blog`, and `not-found.tsx`. Its root layout (`src/app/(portfolio)/layout.tsx`) loads `src/app/(portfolio)/globals.css`, Jersey 10 + Silkscreen + IBM Plex Mono fonts, fixed `ScrollProgress`/`Marquee`/`Nav`, `SiteFooter`, `PageWipe`, and `RevealObserver`. `src/app/(portfolio)/template.tsx` drives the `.route-enter` transition.
-- `src/app/(demos)/` — standalone client project demos at `/demos/<slug>` (plus a privacy-safe `/demos` index). Its root layout (`src/app/(demos)/layout.tsx`) loads only clean Tailwind CSS v4 (`src/app/(demos)/demos.css`) with zero portfolio chrome, fonts, or `DESIGN.md` overrides, and defaults to `noindex, nofollow`.
-- `src/app/api/health/route.ts` — uncached JSON `GET`/`HEAD` healthcheck endpoint used by Docker and `deploy/deploy.sh`.
-- `src/app/sitemap.ts` and `src/app/robots.ts` (`dynamic = "force-static"`) generate `sitemap.xml` and `robots.txt` from the portfolio routes plus any explicitly public, indexable demos.
+- `src/app/(demos)/` — standalone client project demos at `/demos/<slug>`, dynamic DB-managed demos/redirects at `/demos/[slug]` and `/go/[slug]`, plus a live privacy-safe `/demos` index. Its root layout (`src/app/(demos)/layout.tsx`) sets `dynamic = "force-dynamic"`, loads only clean Tailwind CSS v4 (`src/app/(demos)/demos.css`) with zero portfolio chrome, fonts, or `DESIGN.md` overrides, and defaults to `noindex, nofollow`.
+- `src/app/(admin)/` — hidden owner authentication (`/login`) and private SQLite-backed admin dashboard (`/admin`) for live demo/link management. Isolated root layout (`src/app/(admin)/layout.tsx` + `admin.css`), `noindex, nofollow`, never linked from public portfolio chrome.
+- `src/lib/server/` — SQLite persistence using Node.js built-in `node:sqlite` (`db.ts`, WAL mode, auto-migrations, `DATABASE_PATH` defaulting to `./data/portfolio.db` locally and `/app/data/portfolio.db` in Docker), scrypt/HMAC crypto (`crypto.ts`), CSRF/rate-limit/session auth (`security.ts`, `auth.ts`), and auto-synced demo store + visit tracking (`demos-store.ts`).
+- `src/app/api/` — `/api/health` (Docker/deploy healthcheck), `/api/auth/{login,logout,password,session}`, `/api/admin/demos` + `/api/admin/demos/[slug]`, and `/api/demos/[slug]/{unlock,content}`.
+- `src/app/sitemap.ts` (`dynamic = "force-dynamic"`) and `src/app/robots.ts` (`dynamic = "force-static"`) generate live `sitemap.xml` (portfolio + active public indexable demos from SQLite) and `robots.txt` (disallowing `/demo-bundles/`, `/login`, `/admin`, `/api/admin/`, `/api/auth/`, `/api/demos/`).
+
+Environment variables for `/admin` (documented in `.env.example` and `DEPLOY.md`): `DATABASE_PATH`, `ADMIN_PASSWORD_HASH` (generated via `npm run hash-password`; used as the initial/fallback password until changed inside `/admin` via `POST /api/auth/password`, which stores the updated scrypt hash in SQLite `admin_settings`), `SESSION_SECRET`, optional `ADMIN_PASSWORD` (local dev fallback only), and optional `ADMIN_COOKIE_SECURE`.
 
 ## Design system
 

@@ -1,5 +1,6 @@
 import DemoShell from "@/components/demos/demo-shell";
 import type { DemoMeta } from "@/lib/demos";
+import { getManagedDemoBySlug } from "@/lib/server/demos-store";
 
 /**
  * Full-viewport frame for self-contained static HTML/CSS/JS bundles stored
@@ -7,11 +8,15 @@ import type { DemoMeta } from "@/lib/demos";
  *
  * Serving the bundle inside a clean Next.js route at `/demos/<slug>` keeps
  * shareable URLs extensionless across both static export and Node/Nginx
- * deployments, preserves meta tags/noindex on the route, and guarantees
- * complete CSS/JS isolation for the static bundle.
+ * deployments, preserves meta tags/noindex on the route, enforces live admin
+ * controls via `<DemoShell />`, and guarantees complete CSS/JS isolation.
  */
-export default function StaticDemoFrame({ demo }: { demo: DemoMeta }) {
-  if (!demo.bundlePath) {
+export default async function StaticDemoFrame({ demo }: { demo: DemoMeta }) {
+  const live = getManagedDemoBySlug(demo.slug);
+  const bundlePath = live?.bundlePath ?? demo.bundlePath;
+  const title = live?.title ?? demo.title;
+
+  if (!bundlePath) {
     throw new Error(
       `Static demo "${demo.slug}" is missing "bundlePath" in src/lib/demos.ts.`
     );
@@ -20,8 +25,8 @@ export default function StaticDemoFrame({ demo }: { demo: DemoMeta }) {
   return (
     <DemoShell demo={demo}>
       <iframe
-        src={demo.bundlePath}
-        title={demo.title}
+        src={bundlePath}
+        title={title}
         allowFullScreen
         className='fixed inset-0 h-dvh w-screen border-0 bg-transparent'
       />

@@ -41,6 +41,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local sqlite database & runtime data
+/data/
+*.db
+*.db-wal
+*.db-shm
+
 # local agent tooling — not part of the site
 # .claude/skills holds directory junctions into .agents/skills; git would store
 # each as a real directory and commit a second copy of every skill.
