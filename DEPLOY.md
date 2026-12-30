@@ -1,6 +1,6 @@
 # Deploying sharansuri.in on a VPS behind Nginx
 
-This site runs as a self-contained Next.js 15 standalone Node.js server (`output: "standalone"`) inside Docker, bound only to `127.0.0.1:3000`, with Nginx terminating TLS and reverse-proxying public traffic.
+This site runs as a self-contained Next.js 16 standalone Node.js server (`output: "standalone"`) inside a hardened read-only Docker container (`read_only: true`, `cap_drop: ALL`, `no-new-privileges`, `noexec` tmpfs), bound only to `127.0.0.1:3000`, with Nginx terminating TLS and reverse-proxying public traffic.
 
 ## Architecture
 

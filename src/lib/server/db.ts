@@ -68,7 +68,7 @@ export function getDatabasePath(): string {
     }
     return path.isAbsolute(configured)
       ? configured
-      : path.resolve(process.cwd(), configured);
+      : path.resolve(/*turbopackIgnore: true*/ process.cwd(), configured);
   }
   return path.join(process.cwd(), "data", "portfolio.db");
 }

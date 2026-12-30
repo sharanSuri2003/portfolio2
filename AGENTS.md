@@ -28,7 +28,7 @@ Production runs on a VPS (`serve.sharansuri.in` -> `sharansuri.in` / `www.sharan
 
 ## Architecture
 
-Personal portfolio and client demo host built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS v4, configured with `output: "standalone"` (`compress: false` so Nginx owns gzip, Next.js Image Optimization enabled).
+Personal portfolio and client demo host built with Next.js 16 (App Router, Turbopack), React 19, TypeScript, and Tailwind CSS v4, configured with `output: "standalone"` (`compress: false` so Nginx owns gzip, Next.js Image Optimization enabled).
 
 `src/lib/content.ts` is the single source of truth for every fact the portfolio states — roles, projects, stats, contact details, nav items. Pages are layout only. Change copy there, not in a page.
 
