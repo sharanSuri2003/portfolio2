@@ -34,14 +34,16 @@ RUN node -e "if (typeof process.getBuiltinModule !== 'function' || !process.getB
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
-COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+# Keep all application code and static assets root-owned (read-only for uid 1001)
+# so the runtime Node process can never modify server.js or client JS chunks.
+COPY --from=builder --chown=root:root /app/public ./public
+COPY --from=builder --chown=root:root /app/.next/standalone ./
+COPY --from=builder --chown=root:root /app/.next/static ./.next/static
 
-# Pre-create .next/cache/images and /app/data with nextjs ownership so Image
-# Optimization cache and the mounted SQLite volume are writable by uid 1001.
-RUN mkdir -p .next/cache/images /app/data && chown -R nextjs:nodejs .next /app/data
-
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# Only /app/.next/cache (Image Optimization) and /app/data (SQLite volume) are
+# writable by the non-root nextjs user.
+RUN mkdir -p .next/cache/images /app/data \
+  && chown -R nextjs:nodejs .next/cache /app/data
 
 USER nextjs
 

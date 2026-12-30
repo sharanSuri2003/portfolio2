@@ -9,6 +9,13 @@ services:
     container_name: sharansuri-web
     init: true
     restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
     ports:
       # Bind only to loopback so Nginx is the sole public entry point.
       - "${BIND_HOST:-127.0.0.1}:${PORT:-3000}:3000"
@@ -23,6 +30,10 @@ services:
       ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       ADMIN_COOKIE_SECURE: ${ADMIN_COOKIE_SECURE:-}
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+      - /var/tmp:rw,noexec,nosuid,nodev,size=32m
+      - /app/.next/cache:rw,noexec,nosuid,nodev,uid=1001,gid=1001,size=128m
     volumes:
       # Persistent SQLite volume (auto-inherits uid 1001:1001 from /app/data in Dockerfile).
       - portfolio_data:/app/data
