@@ -20,7 +20,6 @@ const instrumentSans = Instrument_Sans({
 const pixelifySans = Pixelify_Sans({
   variable: "--font-hc-pixel",
   subsets: ["latin"],
-  weight: ["500", "700"],
   display: "swap",
 });
 

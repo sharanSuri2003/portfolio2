@@ -6,13 +6,11 @@ import "./kanso.css";
 const cormorant = Cormorant_Garamond({
   variable: "--font-kanso-serif",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-kanso-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 /**

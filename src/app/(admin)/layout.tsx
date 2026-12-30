@@ -7,13 +7,11 @@ import "./admin.css";
 const inter = Inter({
   variable: "--font-admin-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-admin-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 export const dynamic = "force-dynamic";
